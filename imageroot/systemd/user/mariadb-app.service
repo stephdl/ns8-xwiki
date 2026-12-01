@@ -19,8 +19,8 @@ ExecStartPre=/bin/rm -f %t/mariadb-app.pid %t/mariadb-app.ctr-id
 ExecStart=/usr/bin/podman run --conmon-pidfile %t/mariadb-app.pid \
     --cidfile %t/mariadb-app.ctr-id --cgroups=no-conmon \
     --pod-id-file %t/xwiki.pod-id --replace -d --name mariadb-app \
-    --volume mysql-data:/var/lib/mysql/:Z \
-    --volume %S/state/initdb.d:/docker-entrypoint-initdb.d:ro,Z \
+    --volume mysql-data:/var/lib/mysql/:z \
+    --volume %S/state/initdb.d:/docker-entrypoint-initdb.d:ro,z \
     --env MARIADB_ROOT_PASSWORD=${DB_ROOT_PASSWORD} \
     --env MARIADB_DATABASE=xwiki \
     --env MARIADB_USER=xwiki \

@@ -45,7 +45,7 @@ podman run \
   --interactive \
   --network=none \
   --volume=./initdb.d:/docker-entrypoint-initdb.d:z \
-  --volume mysql-data:/var/lib/mysql/:Z \
+  --volume mysql-data:/var/lib/mysql/:z \
   --env MARIADB_ROOT_PASSWORD="${DB_ROOT_PASSWORD}" \
   --env MARIADB_DATABASE=xwiki \
   --env MARIADB_USER=xwiki \
