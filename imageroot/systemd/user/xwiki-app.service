@@ -21,14 +21,14 @@ ExecStartPre=runagent generate-xwiki-cfg
 ExecStart=/usr/bin/podman run --conmon-pidfile %t/xwiki-app.pid \
     --cidfile %t/xwiki-app.ctr-id --cgroups=no-conmon \
     --pod-id-file %t/xwiki.pod-id --replace -d --name xwiki-app \
-    --volume xwiki-data:/usr/local/xwiki:Z \
+    --volume xwiki-data:/usr/local/xwiki:z \
     --env-file=%S/state/environment \
     --env-file=%S/state/passwords.env \
     --env DB_USER=xwiki \
     --env DB_DATABASE=xwiki \
     --env DB_HOST=127.0.0.1 \
-    --volume %S/state/xwiki.cfg:/usr/local/tomcat/webapps/ROOT/WEB-INF/xwiki.cfg:Z \
-    --volume %S/state/xwiki.properties:/usr/local/tomcat/webapps/ROOT/WEB-INF/xwiki.properties:Z \
+    --volume %S/state/xwiki.cfg:/usr/local/tomcat/webapps/ROOT/WEB-INF/xwiki.cfg:z \
+    --volume %S/state/xwiki.properties:/usr/local/tomcat/webapps/ROOT/WEB-INF/xwiki.properties:z \
     ${XWIKI_IMAGE}
 ExecStop=/usr/bin/podman stop --ignore --cidfile %t/xwiki-app.ctr-id -t 10
 ExecReload=/usr/bin/podman kill -s HUP xwiki-app
