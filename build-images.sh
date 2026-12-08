@@ -32,7 +32,8 @@ trap cleanup EXIT
 xwiki_tag="${xwiki_image##*:}"
 jq --arg v "${xwiki_tag%%-*}" \
    '.upstream_name |= gsub("version set automatically"; $v)' \
-   "${metadata_file}" > "${metadata_file}.tmp" && mv "${metadata_file}.tmp" "${metadata_file}"
+   "${metadata_file}" > "${metadata_file}.tmp"
+mv "${metadata_file}.tmp" "${metadata_file}"
 
 # Create a new empty container image
 container=$(buildah from scratch)
