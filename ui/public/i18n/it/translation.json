@@ -42,21 +42,7 @@
     "java_heap_mb_description": "Memoria massima allocata a XWiki (Tomcat JVM). Aumentare se XWiki è lento o mostra errori di memoria esaurita.",
     "ldap_domain": "Dominio utente LDAP",
     "ldap_domain_placeholder": "Seleziona o digita un dominio",
-    "ldap_domain_none": "Nessuno (autenticazione integrata)",
-    "ldap_login": "Accesso con un dominio utenti",
-    "ldap_login_tooltip": "Gli utenti del dominio scelto accedono a XWiki con la propria password. Gli account locali di XWiki continuano a funzionare.",
-    "ldap_domain_helper": "Il primo accesso di un utente del dominio crea il profilo XWiki.",
-    "ldap_domain_unknown": "Questo dominio utenti non esiste",
-    "admin_group": "Gruppo amministratori (opzionale)",
-    "choose_admin_group": "Scegli un gruppo",
-    "admin_group_helper": "I membri di questo gruppo diventano amministratori di XWiki al prossimo accesso.",
-    "admin_group_helper_none": "Nessun gruppo del dominio riceve i diritti di amministratore XWiki.",
-    "admin_group_needs_domain": "Scegli prima un dominio utenti",
-    "no_user_domain_title": "Nessun dominio utenti",
-    "no_user_domain_description": "Crea un dominio utenti per permettere ai suoi utenti di accedere a XWiki.",
-    "go_to_domains": "Vai a Domini e utenti",
-    "ldap_disabled_warning": "Gli utenti del dominio non potranno più accedere",
-    "ldap_disabled_warning_description": "I loro profili e pagine XWiki restano, ma non hanno una password locale. Impostane una in XWiki se devono ancora accedere."
+    "ldap_domain_none": "Nessuno (autenticazione integrata)"
   },
   "about": {
     "title": "Informazioni"
@@ -72,8 +58,7 @@
     "get-name": "Visualizza nome",
     "list-backup-repositories": "Elenca repository di backup",
     "list-backups": "Elenca backup",
-    "list-installed-modules": "Elenco moduli installati",
-    "list-domain-groups": "Elenca i gruppi del dominio"
+    "list-installed-modules": "Elenco moduli installati"
   },
   "error": {
     "error": "Errore",
