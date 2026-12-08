@@ -84,16 +84,6 @@
             <h4 class="mg-bottom-md mg-top">
               {{ $t("settings.superadmin_account") }}
             </h4>
-            <NsInlineNotification
-              kind="info"
-              :title="$t('settings.superadmin_account_info_title')"
-              :description="
-                isSuperadminPasswordSet
-                  ? $t('settings.superadmin_account_info_set')
-                  : $t('settings.superadmin_account_info_first')
-              "
-              :showCloseButton="false"
-            />
             <NsToggle
               v-if="isSuperadminPasswordSet"
               key="changeSuperadminPassword"
