@@ -83,6 +83,7 @@ Parameters:
 | `host` | string | FQDN for XWiki (e.g. `xwiki.domain.com`) |
 | `lets_encrypt` | bool | Request a Let's Encrypt certificate |
 | `java_heap_mb` | int | JVM max heap in MB (1024–8192, default 1024) |
+| `superadmin_password` | string | New password of the `superadmin` account. Omit to keep the current one. At least 8 characters with lowercase and uppercase letters, a number and a symbol |
 
 The command configures Traefik and restarts XWiki with the new settings.
 
@@ -92,9 +93,13 @@ A new instance is empty. On the first visit XWiki opens the Distribution Wizard,
 which installs the XWiki Standard flavor. Log in as `superadmin` to run it.
 
 `superadmin` is the XWiki built-in super user. It is not stored in the database.
-The module generates a random password for it at install time, keeps it in
-`state/passwords.env` and writes it into `xwiki.cfg` at each start. It is not
-shown in the UI. Read it from the node:
+Choose its password in the Settings page, or with the `superadmin_password`
+parameter of `configure-module`. The module keeps it in `state/passwords.env` and
+writes it into `xwiki.cfg` at each start. It is never shown back: if it is lost,
+set a new one from Settings.
+
+Until a password is chosen, `superadmin` keeps the random password generated at
+install time. Read it from the node if needed:
 
 ```bash
 runagent -m xwiki1 grep XWIKI_SUPERADMIN_PASSWORD passwords.env
