@@ -53,13 +53,13 @@ configure them manually through the XWiki administration UI after installation.
 ## Install
 
 ```
-add-module ghcr.io/nethserver/xwiki:latest 1
+add-module ghcr.io/stephdl/xwiki:latest 1
 ```
 
 Example output:
 
 ```json
-{"module_id":"xwiki1","image_name":"xwiki","image_url":"ghcr.io/nethserver/xwiki:latest"}
+{"module_id":"xwiki1","image_name":"xwiki","image_url":"ghcr.io/stephdl/xwiki:latest"}
 ```
 
 ## Configure
@@ -172,7 +172,7 @@ The runner lives in `ns8-github-actions`, shared by every module. Install it onc
 
 Then, from this directory:
 
-    run-ns8-tests <NODE_ADDR> ghcr.io/nethserver/xwiki:latest
+    run-ns8-tests <NODE_ADDR> ghcr.io/stephdl/xwiki:latest
 
 Add `RUN_UI_TESTS=true` to also run the cases tagged `ui`, which capture the
 module pages of cluster-admin in `tests/outputs/browser/screenshot/`.
@@ -261,7 +261,7 @@ Copy `xwiki.sql` and `xwiki-data.tar.gz` to the NS8 node.
 Use the FQDN the wiki will be served on:
 
 ```bash
-add-module ghcr.io/nethserver/xwiki:latest 1
+add-module ghcr.io/stephdl/xwiki:latest 1
 
 api-cli run configure-module --agent module/xwiki1 --data - <<'EOF'
 {"host":"wiki.example.org","lets_encrypt":true,"java_heap_mb":3072,"superadmin_password":"Choose,Your0wn"}
