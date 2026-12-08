@@ -1,7 +1,14 @@
 {
   "name": "xwiki",
   "description": {
-    "en": "XWiki is a free and open source wiki software platform"
+    "en": "XWiki is a free and open source wiki platform to build a structured knowledge base, with a rich editor and page history",
+    "fr": "XWiki est une plateforme wiki libre et open source pour construire une base de connaissances structurée, avec un éditeur riche et l'historique des pages",
+    "it": "XWiki è una piattaforma wiki libera e open source per creare una base di conoscenza strutturata, con un editor avanzato e la cronologia delle pagine",
+    "de": "XWiki ist eine freie und quelloffene Wiki-Plattform für eine strukturierte Wissensdatenbank, mit einem Rich-Text-Editor und Seitenverlauf",
+    "es": "XWiki es una plataforma wiki libre y de código abierto para crear una base de conocimiento estructurada, con un editor enriquecido e historial de páginas",
+    "pt": "XWiki é uma plataforma wiki livre e de código aberto para criar uma base de conhecimento estruturada, com um editor avançado e histórico de páginas",
+    "pt_BR": "XWiki é uma plataforma wiki livre e de código aberto para criar uma base de conhecimento estruturada, com um editor avançado e histórico de páginas",
+    "eu": "XWiki wiki plataforma librea eta kode irekikoa da, ezagutza-base egituratu bat sortzeko, editore aberatsarekin eta orrien historiarekin"
   },
   "categories": ["collaboration"],
   "authors": [
