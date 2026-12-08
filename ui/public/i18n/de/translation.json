@@ -19,10 +19,18 @@
     "no_services": "Keine Dienste",
     "no_images": "Keine Abbilder",
     "no_volumes": "keine Volumen",
-    "xwiki_webapp": "xwiki Webanwendung",
     "not_configured": "Nicht konfiguriert",
     "open_webapp": "xwiki öffnen",
-    "configure": "Konfigurieren"
+    "configure": "Konfigurieren",
+    "all_services_running": "Alle Dienste laufen",
+    "application": "Anwendung",
+    "failed_services": "Fehlgeschlagene Dienste",
+    "go_to_node_details": "Zu den Knotendetails",
+    "restart_application": "Anwendung neu starten",
+    "restart_module_warning": "Möchten Sie {name} wirklich neu starten? Der Dienst ist während des Neustarts kurz nicht verfügbar.",
+    "search_images": "Images suchen",
+    "search_volumes": "Volumes suchen",
+    "webapp": "XWiki-Webanwendung"
   },
   "settings": {
     "title": "Einstellungen",
@@ -68,7 +76,8 @@
     "get-name": "Name abrufen",
     "list-backup-repositories": "Liste der Datensicherungs-Speicherort",
     "list-backups": "Datensicherungen auflisten",
-    "list-installed-modules": "installierte Module auflisten"
+    "list-installed-modules": "installierte Module auflisten",
+    "restart-module": "Modul neu starten"
   },
   "error": {
     "error": "Fehler",

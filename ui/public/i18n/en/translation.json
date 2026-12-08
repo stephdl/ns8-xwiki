@@ -19,10 +19,18 @@
     "no_services": "No services",
     "no_images": "No images",
     "no_volumes": "No volumes",
-    "xwiki_webapp": "xwiki webapp",
     "not_configured": "Not configured",
-    "open_webapp": "Open xwiki",
-    "configure": "Configure"
+    "open_webapp": "Open XWiki",
+    "configure": "Configure",
+    "all_services_running": "All services are running",
+    "application": "Application",
+    "failed_services": "Failed services",
+    "go_to_node_details": "Go to node details",
+    "restart_application": "Restart application",
+    "restart_module_warning": "Are you sure you want to restart {name}? The service will be briefly unavailable during the restart.",
+    "search_images": "Search images",
+    "search_volumes": "Search volumes",
+    "webapp": "XWiki web application"
   },
   "settings": {
     "title": "Settings",
@@ -68,7 +76,8 @@
     "get-name": "Get name",
     "list-backup-repositories": "List backup repositories",
     "list-backups": "List backups",
-    "list-installed-modules": "List installed modules"
+    "list-installed-modules": "List installed modules",
+    "restart-module": "Restart module"
   },
   "error": {
     "error": "Error",

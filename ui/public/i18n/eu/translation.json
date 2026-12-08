@@ -19,10 +19,18 @@
     "no_services": "Zerbitzurik ez",
     "no_images": "Irudirik ez",
     "no_volumes": "Bolumenik ez",
-    "xwiki_webapp": "xwiki web-aplikazioa",
     "not_configured": "Konfiguratu gabe",
     "open_webapp": "Ireki xwiki",
-    "configure": "Konfiguratu"
+    "configure": "Konfiguratu",
+    "all_services_running": "Zerbitzu guztiak martxan daude",
+    "application": "Aplikazioa",
+    "failed_services": "Huts egindako zerbitzuak",
+    "go_to_node_details": "Joan nodoaren xehetasunetara",
+    "restart_application": "Berrabiarazi aplikazioa",
+    "restart_module_warning": "Ziur {name} berrabiarazi nahi duzula? Zerbitzua ez da erabilgarri egongo berrabiaraztean.",
+    "search_images": "Bilatu irudiak",
+    "search_volumes": "Bilatu bolumenak",
+    "webapp": "XWiki web-aplikazioa"
   },
   "settings": {
     "title": "Ezarpenak",
@@ -68,7 +76,8 @@
     "get-name": "Izena berreskuratu",
     "list-backup-repositories": "Babeskopien biltegiak ikusi",
     "list-backups": "Babeskopiak ikusi",
-    "list-installed-modules": "Instalatutako moduluak ikusi"
+    "list-installed-modules": "Instalatutako moduluak ikusi",
+    "restart-module": "Berrabiarazi modulua"
   },
   "error": {
     "error": "Errorea",

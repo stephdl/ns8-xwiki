@@ -17,6 +17,22 @@ reponame="xwiki"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
+xwiki_image="docker.io/xwiki:18.9.0-mariadb-tomcat"
+mariadb_image="docker.io/mariadb:11.4.14"
+
+# Show the XWiki version in the About page: the module version does not tell it
+metadata_file="ui/public/metadata.json"
+metadata_backup=$(mktemp)
+cleanup() {
+    cp "${metadata_backup}" "${metadata_file}"
+    rm -f "${metadata_backup}"
+}
+cp "${metadata_file}" "${metadata_backup}"
+trap cleanup EXIT
+xwiki_tag="${xwiki_image##*:}"
+jq --arg v "${xwiki_tag%%-*}" \
+   '.upstream_name |= gsub("version set automatically"; $v)' \
+   "${metadata_file}" > "${metadata_file}.tmp" && mv "${metadata_file}.tmp" "${metadata_file}"
 
 # Create a new empty container image
 container=$(buildah from scratch)
@@ -44,7 +60,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.tcp-ports-demand=1" \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.min-core=3.20.1" \
-    --label="org.nethserver.images=docker.io/xwiki:18.9.0-mariadb-tomcat docker.io/mariadb:11.4.14" \
+    --label="org.nethserver.images=${xwiki_image} ${mariadb_image}" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
