@@ -107,6 +107,14 @@ export default {
 
       if (err) {
         console.error(`error creating task ${taskAction}`, err);
+        this.core.$root.$off(
+          `${taskAction}-aborted-${eventId}`,
+          this.restartModuleAborted
+        );
+        this.core.$root.$off(
+          `${taskAction}-completed-${eventId}`,
+          this.restartModuleCompleted
+        );
         this.error.restartModule = this.getErrorMessage(err);
         this.loading.restartModule = false;
         return;
