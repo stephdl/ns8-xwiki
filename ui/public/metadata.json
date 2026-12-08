@@ -1,7 +1,7 @@
 {
   "name": "xwiki",
   "description": {
-    "en": "XWiki is a free and open source wiki software platform"
+    "en": "XWiki is a free and open source wiki platform to build a structured knowledge base, with a rich editor and page history"
   },
   "categories": ["collaboration"],
   "authors": [
