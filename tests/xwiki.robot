@@ -79,14 +79,16 @@ Check if an unknown user domain is refused
     ${errors}  ${rc} =    Execute Command
     ...    api-cli run module/${module_id}/configure-module --data '{"host":"${TEST_HOST}","lets_encrypt":false,"ldap_domain":"missing.example.org"}'
     ...    return_rc=True
-    Should Be Equal As Integers    ${rc}  10
+    # A validation step exits 1, only JSON Schema failures exit 10
+    Should Be Equal As Integers    ${rc}  1
     Should Contain    ${errors}    ldap_domain_unknown
 
 Check if an admin group without user domain is refused
     ${errors}  ${rc} =    Execute Command
     ...    api-cli run module/${module_id}/configure-module --data '{"host":"${TEST_HOST}","lets_encrypt":false,"admin_group":"admins"}'
     ...    return_rc=True
-    Should Be Equal As Integers    ${rc}  10
+    # A validation step exits 1, only JSON Schema failures exit 10
+    Should Be Equal As Integers    ${rc}  1
     Should Contain    ${errors}    admin_group_needs_domain
 
 Check if the built-in authentication stays without user domain
