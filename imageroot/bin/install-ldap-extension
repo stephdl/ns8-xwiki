@@ -48,6 +48,16 @@ def installed():
 if installed():
     sys.exit(0)
 
+
+def fail(message):
+    # Without the extension LDAP cannot work: drop the domain so later configure-module calls still succeed
+    agent.set_env('LDAP_DOMAIN', '')
+    agent.set_env('ADMIN_GROUP', '')
+    agent.bind_user_domains([])
+    print(agent.SD_ERR + message + ", user domain settings reverted", file=sys.stderr)
+    sys.exit(1)
+
+
 password = ''
 with open('passwords.env') as f:
     for line in f:
@@ -77,11 +87,14 @@ while True:
         status, _ = call('GET', '/wikis/xwiki')
         if status == 200:
             break
+    except urllib.error.HTTPError as ex:
+        # Wrong superadmin credentials never fix themselves
+        if ex.code in (401, 403):
+            fail(f"XWiki REST API refused the superadmin login, HTTP {ex.code}")
     except (urllib.error.URLError, ConnectionError, TimeoutError):
         pass
     if time.time() > deadline:
-        print(agent.SD_ERR + "XWiki REST API not ready, LDAP authenticator not installed", file=sys.stderr)
-        sys.exit(1)
+        fail("XWiki REST API not ready, LDAP authenticator not installed")
     time.sleep(10)
 
 # XStream serialization of the install request, as the Extension Manager expects it.
@@ -96,15 +109,17 @@ job_request = f"""<jobRequest xmlns="http://www.xwiki.org">
 </jobRequest>"""
 
 print(f"Installing {EXTENSION_ID} {EXTENSION_VERSION}", file=sys.stderr)
+status, body = None, ''
 try:
     status, body = call('PUT', '/jobs?jobType=install&async=false', job_request.encode(), timeout=600)
-except urllib.error.URLError as ex:
-    print(agent.SD_ERR + f"Extension install request failed: {ex}", file=sys.stderr)
-    sys.exit(1)
+except urllib.error.HTTPError as ex:
+    status, body = ex.code, ex.read().decode(errors='replace')
+except (urllib.error.URLError, ConnectionError, TimeoutError) as ex:
+    # The job may still have finished: the check below decides
+    print(f"Extension install request failed: {ex}", file=sys.stderr)
 
 if not installed():
-    print(agent.SD_ERR + f"Extension {EXTENSION_ID} not installed, HTTP {status}", file=sys.stderr)
     print(body[-2000:], file=sys.stderr)
-    sys.exit(1)
+    fail(f"Extension {EXTENSION_ID} not installed, HTTP {status}")
 
 agent.run_helper('systemctl', '--user', 'restart', 'xwiki-app.service').check_returncode()
