@@ -86,6 +86,24 @@ Parameters:
 
 The command configures Traefik and restarts XWiki with the new settings.
 
+## First login
+
+A new instance is empty. On the first visit XWiki opens the Distribution Wizard,
+which installs the XWiki Standard flavor. Log in as `superadmin` to run it.
+
+`superadmin` is the XWiki built-in super user. It is not stored in the database.
+The module generates a random password for it at install time, keeps it in
+`state/passwords.env` and writes it into `xwiki.cfg` at each start. It is not
+shown in the UI. Read it from the node:
+
+```bash
+runagent -m xwiki1 grep XWIKI_SUPERADMIN_PASSWORD passwords.env
+```
+
+Until the flavor is installed, members of `XWikiAdminGroup` have no admin rights:
+the flavor is what grants them. Once the wizard is done, create your own admin
+account and use `superadmin` only for recovery.
+
 ## Get configuration
 
 ```bash
@@ -313,8 +331,8 @@ The first start replays the XWiki schema migrations between the source version
 and the version shipped by this module. On a wiki with a long history this takes
 a while; do not interrupt it.
 
-Then open `https://wiki.example.org` and log in as `superadmin`, using the
-password that was set in the sql databse of the xwiki. XWiki
+Then open `https://wiki.example.org` and log in as `superadmin`, with the
+password from `state/passwords.env` (see [First login](#first-login)). XWiki
 detects that the wiki content belongs to an older distribution and offers to
 upgrade the flavor. Accept it and review the page conflicts it reports rather
 than clicking through — pages customised on the source instance are the ones
