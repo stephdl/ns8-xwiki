@@ -57,7 +57,8 @@
     "superadmin_password_confirm": "Confirmar contraseña",
     "superadmin_password_too_weak": "Use al menos 8 caracteres con minúsculas, mayúsculas, un número y un símbolo",
     "superadmin_password_mismatch": "Las contraseñas no coinciden",
-    "superadmin_password_invalid_char": "La contraseña no puede contener saltos de línea ni caracteres de control"
+    "superadmin_password_invalid_char": "La contraseña no puede contener saltos de línea ni caracteres de control",
+    "superadmin_password_edge_space": "La contraseña no puede empezar ni terminar con un espacio"
   },
   "about": {
     "title": "Acerca de"

@@ -57,7 +57,8 @@
     "superadmin_password_confirm": "Conferma password",
     "superadmin_password_too_weak": "Usa almeno 8 caratteri con lettere minuscole e maiuscole, un numero e un simbolo",
     "superadmin_password_mismatch": "Le password non corrispondono",
-    "superadmin_password_invalid_char": "La password non può contenere a capo o caratteri di controllo"
+    "superadmin_password_invalid_char": "La password non può contenere a capo o caratteri di controllo",
+    "superadmin_password_edge_space": "La password non può iniziare o finire con uno spazio"
   },
   "about": {
     "title": "Informazioni"

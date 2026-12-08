@@ -435,7 +435,14 @@ export default {
           v.isUppercaseOk &&
           v.isNumberOk &&
           v.isSymbolOk;
-        if (!isStrong) {
+        if (this.superadminPassword !== this.superadminPassword.trim()) {
+          this.error.superadmin_password =
+            "settings.superadmin_password_edge_space";
+          if (isValidationOk) {
+            this.focusPasswordField = { element: "newPassword" };
+          }
+          isValidationOk = false;
+        } else if (!isStrong) {
           this.error.superadmin_password =
             "settings.superadmin_password_too_weak";
           if (isValidationOk) {

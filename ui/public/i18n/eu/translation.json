@@ -57,7 +57,8 @@
     "superadmin_password_confirm": "Berretsi pasahitza",
     "superadmin_password_too_weak": "Erabili gutxienez 8 karaktere, minuskulak, maiuskulak, zenbaki bat eta ikur bat",
     "superadmin_password_mismatch": "Pasahitzak ez datoz bat",
-    "superadmin_password_invalid_char": "Pasahitzak ezin du lerro-jauzirik edo kontrol-karaktererik izan"
+    "superadmin_password_invalid_char": "Pasahitzak ezin du lerro-jauzirik edo kontrol-karaktererik izan",
+    "superadmin_password_edge_space": "Pasahitza ezin da hutsune batekin hasi edo amaitu"
   },
   "about": {
     "title": "Honi buruz"

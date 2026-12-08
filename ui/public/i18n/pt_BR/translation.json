@@ -57,7 +57,8 @@
     "superadmin_password_confirm": "Confirmar senha",
     "superadmin_password_too_weak": "Use pelo menos 8 caracteres com letras minúsculas e maiúsculas, um número e um símbolo",
     "superadmin_password_mismatch": "As senhas não coincidem",
-    "superadmin_password_invalid_char": "A senha não pode conter quebras de linha ou caracteres de controle"
+    "superadmin_password_invalid_char": "A senha não pode conter quebras de linha ou caracteres de controle",
+    "superadmin_password_edge_space": "A senha não pode começar nem terminar com um espaço"
   },
   "about": {
     "title": "Sobre"

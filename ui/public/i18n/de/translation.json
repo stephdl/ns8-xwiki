@@ -57,7 +57,8 @@
     "superadmin_password_confirm": "Passwort bestätigen",
     "superadmin_password_too_weak": "Verwenden Sie mindestens 8 Zeichen mit Klein- und Großbuchstaben, einer Ziffer und einem Sonderzeichen",
     "superadmin_password_mismatch": "Die Passwörter stimmen nicht überein",
-    "superadmin_password_invalid_char": "Das Passwort darf keine Zeilenumbrüche oder Steuerzeichen enthalten"
+    "superadmin_password_invalid_char": "Das Passwort darf keine Zeilenumbrüche oder Steuerzeichen enthalten",
+    "superadmin_password_edge_space": "Das Passwort darf nicht mit einem Leerzeichen beginnen oder enden"
   },
   "about": {
     "title": "Über"
