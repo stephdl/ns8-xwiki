@@ -42,7 +42,21 @@
     "java_heap_mb_description": "Maximaler Arbeitsspeicher für XWiki (Tomcat JVM). Erhöhen, wenn XWiki langsam ist oder Speicherfehler zeigt.",
     "ldap_domain": "LDAP-Benutzerdomäne",
     "ldap_domain_placeholder": "Domäne auswählen oder eingeben",
-    "ldap_domain_none": "Keine (integrierte Authentifizierung)"
+    "ldap_domain_none": "Keine (integrierte Authentifizierung)",
+    "ldap_login": "Anmeldung mit einer Benutzerdomäne",
+    "ldap_login_tooltip": "Benutzer der gewählten Domäne melden sich mit ihrem eigenen Passwort bei XWiki an. Lokale XWiki-Konten funktionieren weiterhin.",
+    "ldap_domain_helper": "Die erste Anmeldung eines Domänenbenutzers erstellt sein XWiki-Profil.",
+    "ldap_domain_unknown": "Diese Benutzerdomäne existiert nicht",
+    "admin_group": "Administratorengruppe (optional)",
+    "choose_admin_group": "Gruppe auswählen",
+    "admin_group_helper": "Mitglieder dieser Gruppe werden bei ihrer nächsten Anmeldung XWiki-Administratoren.",
+    "admin_group_helper_none": "Keine Domänengruppe erhält XWiki-Administratorrechte.",
+    "admin_group_needs_domain": "Wählen Sie zuerst eine Benutzerdomäne",
+    "no_user_domain_title": "Keine Benutzerdomäne",
+    "no_user_domain_description": "Erstellen Sie eine Benutzerdomäne, damit sich ihre Benutzer bei XWiki anmelden können.",
+    "go_to_domains": "Zu Domänen und Benutzer",
+    "ldap_disabled_warning": "Domänenbenutzer können sich nicht mehr anmelden",
+    "ldap_disabled_warning_description": "Ihre XWiki-Profile und Seiten bleiben erhalten, aber sie haben kein lokales Passwort. Legen Sie in XWiki eines fest, wenn sie weiterhin Zugriff brauchen."
   },
   "about": {
     "title": "Über"
@@ -58,7 +72,8 @@
     "get-name": "Name abrufen",
     "list-backup-repositories": "Liste der Datensicherungs-Speicherort",
     "list-backups": "Datensicherungen auflisten",
-    "list-installed-modules": "installierte Module auflisten"
+    "list-installed-modules": "installierte Module auflisten",
+    "list-domain-groups": "Domänengruppen auflisten"
   },
   "error": {
     "error": "Fehler",

@@ -42,7 +42,21 @@
     "java_heap_mb_description": "XWiki-ri esleitutako gehienezko memoria (Tomcat JVM). Handitu XWiki motel badabil edo memoria-errorerik erakusten badu.",
     "ldap_domain": "LDAP erabiltzaile-domeinua",
     "ldap_domain_placeholder": "Aukeratu edo idatzi domeinu bat",
-    "ldap_domain_none": "Bat ere ez (barneko autentifikazioa)"
+    "ldap_domain_none": "Bat ere ez (barneko autentifikazioa)",
+    "ldap_login": "Log in with a user domain",
+    "ldap_login_tooltip": "Users of the chosen domain log in to XWiki with their own password. Local XWiki accounts keep working.",
+    "ldap_domain_helper": "The first login of a domain user creates the XWiki profile.",
+    "ldap_domain_unknown": "This user domain does not exist",
+    "admin_group": "Administrators group (optional)",
+    "choose_admin_group": "Choose a group",
+    "admin_group_helper": "Members of this group become XWiki administrators at their next login.",
+    "admin_group_helper_none": "No domain group gets XWiki administrator rights.",
+    "admin_group_needs_domain": "Choose a user domain first",
+    "no_user_domain_title": "No user domain",
+    "no_user_domain_description": "Create a user domain to let its users log in to XWiki.",
+    "go_to_domains": "Go to Domains and users",
+    "ldap_disabled_warning": "Domain users will no longer log in",
+    "ldap_disabled_warning_description": "Their XWiki profiles and pages stay, but they have no local password. Set one in XWiki if they still need access."
   },
   "about": {
     "title": "Honi buruz"
@@ -58,7 +72,8 @@
     "get-name": "Izena berreskuratu",
     "list-backup-repositories": "Babeskopien biltegiak ikusi",
     "list-backups": "Babeskopiak ikusi",
-    "list-installed-modules": "Instalatutako moduluak ikusi"
+    "list-installed-modules": "Instalatutako moduluak ikusi",
+    "list-domain-groups": "List domain groups"
   },
   "error": {
     "error": "Errorea",

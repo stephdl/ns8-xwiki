@@ -42,7 +42,21 @@
     "java_heap_mb_description": "Memória máxima alocada ao XWiki (Tomcat JVM). Aumente se o XWiki estiver lento ou apresentar erros de falta de memória.",
     "ldap_domain": "Domínio de utilizador LDAP",
     "ldap_domain_placeholder": "Selecione ou digite um domínio",
-    "ldap_domain_none": "Nenhum (autenticação integrada)"
+    "ldap_domain_none": "Nenhum (autenticação integrada)",
+    "ldap_login": "Início de sessão com um domínio de utilizadores",
+    "ldap_login_tooltip": "Os utilizadores do domínio escolhido iniciam sessão no XWiki com a sua própria palavra-passe. As contas locais do XWiki continuam a funcionar.",
+    "ldap_domain_helper": "O primeiro início de sessão de um utilizador do domínio cria o seu perfil XWiki.",
+    "ldap_domain_unknown": "Este domínio de utilizadores não existe",
+    "admin_group": "Grupo de administradores (opcional)",
+    "choose_admin_group": "Escolha um grupo",
+    "admin_group_helper": "Os membros deste grupo tornam-se administradores do XWiki no próximo início de sessão.",
+    "admin_group_helper_none": "Nenhum grupo do domínio recebe direitos de administrador do XWiki.",
+    "admin_group_needs_domain": "Escolha primeiro um domínio de utilizadores",
+    "no_user_domain_title": "Nenhum domínio de utilizadores",
+    "no_user_domain_description": "Crie um domínio de utilizadores para que os seus utilizadores possam iniciar sessão no XWiki.",
+    "go_to_domains": "Ir para Domínios e utilizadores",
+    "ldap_disabled_warning": "Os utilizadores do domínio deixarão de iniciar sessão",
+    "ldap_disabled_warning_description": "Os seus perfis e páginas XWiki mantêm-se, mas não têm palavra-passe local. Defina uma no XWiki se ainda precisarem de acesso."
   },
   "about": {
     "title": "Sobre"
@@ -58,7 +72,8 @@
     "get-name": "Obter nome",
     "list-backup-repositories": "Listar repositórios de backup",
     "list-backups": "Listar backups",
-    "list-installed-modules": "Listar módulos instalados"
+    "list-installed-modules": "Listar módulos instalados",
+    "list-domain-groups": "Listar grupos do domínio"
   },
   "error": {
     "error": "Erro",

@@ -42,7 +42,21 @@
     "java_heap_mb_description": "Memória máxima alocada para o XWiki (Tomcat JVM). Aumente se o XWiki estiver lento ou apresentar erros de falta de memória.",
     "ldap_domain": "Domínio de usuário LDAP",
     "ldap_domain_placeholder": "Selecione ou digite um domínio",
-    "ldap_domain_none": "Nenhum (autenticação integrada)"
+    "ldap_domain_none": "Nenhum (autenticação integrada)",
+    "ldap_login": "Login com um domínio de usuários",
+    "ldap_login_tooltip": "Os usuários do domínio escolhido fazem login no XWiki com a própria senha. As contas locais do XWiki continuam funcionando.",
+    "ldap_domain_helper": "O primeiro login de um usuário do domínio cria o perfil XWiki.",
+    "ldap_domain_unknown": "Este domínio de usuários não existe",
+    "admin_group": "Grupo de administradores (opcional)",
+    "choose_admin_group": "Escolha um grupo",
+    "admin_group_helper": "Os membros deste grupo se tornam administradores do XWiki no próximo login.",
+    "admin_group_helper_none": "Nenhum grupo do domínio recebe direitos de administrador do XWiki.",
+    "admin_group_needs_domain": "Escolha primeiro um domínio de usuários",
+    "no_user_domain_title": "Nenhum domínio de usuários",
+    "no_user_domain_description": "Crie um domínio de usuários para que seus usuários possam fazer login no XWiki.",
+    "go_to_domains": "Ir para Domínios e usuários",
+    "ldap_disabled_warning": "Os usuários do domínio não poderão mais fazer login",
+    "ldap_disabled_warning_description": "Os perfis e páginas XWiki continuam, mas eles não têm senha local. Defina uma no XWiki se ainda precisarem de acesso."
   },
   "about": {
     "title": "Sobre"
@@ -58,7 +72,8 @@
     "get-name": "Obter nome",
     "list-backup-repositories": "Listar repositórios de backup",
     "list-backups": "Listar backups",
-    "list-installed-modules": "Listar módulos instalados"
+    "list-installed-modules": "Listar módulos instalados",
+    "list-domain-groups": "Listar grupos do domínio"
   },
   "error": {
     "error": "Erro",

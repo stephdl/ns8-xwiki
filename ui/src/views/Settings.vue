@@ -80,6 +80,88 @@
                 />
               </cv-column>
             </cv-row>
+            <NsToggle
+              value="ldapEnabled"
+              :label="$t('settings.ldap_login')"
+              v-model="isLdapEnabled"
+              :disabled="stillLoading"
+              class="mg-bottom"
+            >
+              <template #tooltip>
+                {{ $t("settings.ldap_login_tooltip") }}
+              </template>
+              <template slot="text-left">{{
+                $t("settings.disabled")
+              }}</template>
+              <template slot="text-right">{{
+                $t("settings.enabled")
+              }}</template>
+            </NsToggle>
+            <template v-if="isLdapEnabled">
+              <NsInlineNotification
+                v-if="!loading.getConfiguration && !ldapDomainList.length"
+                kind="warning"
+                :title="$t('settings.no_user_domain_title')"
+                :description="$t('settings.no_user_domain_description')"
+                :actionLabel="$t('settings.go_to_domains')"
+                @action="goToDomains"
+                :showCloseButton="false"
+                class="maxwidth"
+              />
+              <template v-else>
+                <!-- NsComboBox keeps its first options: rebuild it when the domain list changes -->
+                <NsComboBox
+                  :key="ldapDomainList.join(',')"
+                  v-model="ldapDomain"
+                  :title="$t('settings.ldap_domain')"
+                  :label="$t('settings.ldap_domain_placeholder')"
+                  :options="ldapDomainOptions"
+                  :autoFilter="true"
+                  :autoHighlight="true"
+                  :invalid-message="$t(error.ldap_domain)"
+                  :helper-text="$t('settings.ldap_domain_helper')"
+                  :disabled="stillLoading"
+                  class="mg-bottom maxwidth"
+                  ref="ldap_domain"
+                />
+                <NsComboBox
+                  :key="adminGroupComboKey"
+                  v-model="adminGroup"
+                  :title="$t('settings.admin_group')"
+                  :label="
+                    loading.listDomainGroups
+                      ? $t('common.loading')
+                      : $t('settings.choose_admin_group')
+                  "
+                  :options="adminGroupOptions"
+                  :autoFilter="true"
+                  :autoHighlight="true"
+                  :invalid-message="$t(error.admin_group)"
+                  :helper-text="adminGroupHelper"
+                  :disabled="
+                    stillLoading || loading.listDomainGroups || !ldapDomain
+                  "
+                  class="mg-bottom maxwidth"
+                  ref="admin_group"
+                />
+                <NsInlineNotification
+                  v-if="error.listDomainGroups"
+                  kind="error"
+                  :title="$t('action.list-domain-groups')"
+                  :description="error.listDomainGroups"
+                  :showCloseButton="false"
+                  class="maxwidth"
+                />
+              </template>
+            </template>
+            <NsInlineNotification
+              v-if="isLdapCurrentlyEnabled && !isLdapEnabled"
+              kind="warning"
+              :title="$t('settings.ldap_disabled_warning')"
+              :description="$t('settings.ldap_disabled_warning_description')"
+              :showCloseButton="false"
+              class="maxwidth"
+            />
             <!-- advanced options -->
             <cv-accordion ref="accordion" class="maxwidth mg-bottom">
               <cv-accordion-item :open="toggleAccordion[0]">
@@ -200,11 +282,19 @@ export default {
       isLetsEncryptEnabled: false,
       isLetsEncryptCurrentlyEnabled: false,
       javaHeapMb: "1024",
+      isLdapEnabled: false,
+      isLdapCurrentlyEnabled: false,
+      ldapDomain: "",
+      ldapDomainList: [],
+      adminGroup: "",
+      domainGroups: [],
+      adminGroupComboKey: 0,
       toggleAccordion: [false],
       loading: {
         getConfiguration: false,
         configureModule: false,
         getStatus: false,
+        listDomainGroups: false,
       },
       error: {
         getConfiguration: "",
@@ -212,6 +302,9 @@ export default {
         host: "",
         lets_encrypt: "",
         java_heap_mb: "",
+        ldap_domain: "",
+        admin_group: "",
+        listDomainGroups: "",
         getStatus: "",
       },
     };
@@ -224,6 +317,44 @@ export default {
         this.loading.configureModule ||
         this.loading.getStatus
       );
+    },
+    ldapDomainOptions() {
+      return this.ldapDomainList.map((domain) => ({
+        name: domain,
+        label: domain,
+        value: domain,
+      }));
+    },
+    adminGroupOptions() {
+      // keep the saved group selectable even if the list cannot be loaded
+      const groups = new Set(this.domainGroups);
+      if (this.adminGroup) {
+        groups.add(this.adminGroup);
+      }
+      return [...groups].sort().map((group) => ({
+        name: group,
+        label: group,
+        value: group,
+      }));
+    },
+    adminGroupHelper() {
+      if (!this.ldapDomain || this.error.listDomainGroups) {
+        return "";
+      }
+      return this.adminGroup
+        ? this.$t("settings.admin_group_helper")
+        : this.$t("settings.admin_group_helper_none");
+    },
+  },
+  watch: {
+    ldapDomain(newDomain, oldDomain) {
+      if (newDomain === oldDomain) {
+        return;
+      }
+      if (oldDomain) {
+        this.adminGroup = "";
+      }
+      this.listDomainGroups();
     },
   },
   created() {
@@ -243,6 +374,60 @@ export default {
   methods: {
     goToCertificates() {
       this.core.$router.push("/settings/tls-certificates");
+    },
+    goToDomains() {
+      this.core.$router.push("/domains");
+    },
+    async listDomainGroups() {
+      this.domainGroups = [];
+      this.error.listDomainGroups = "";
+      if (!this.ldapDomain) {
+        return;
+      }
+      this.loading.listDomainGroups = true;
+      const taskAction = "list-domain-groups";
+      const eventId = this.getUuid();
+      this.core.$root.$once(
+        `${taskAction}-aborted-${eventId}`,
+        this.listDomainGroupsAborted
+      );
+      this.core.$root.$once(
+        `${taskAction}-completed-${eventId}`,
+        this.listDomainGroupsCompleted
+      );
+      const res = await to(
+        this.createClusterTaskForApp({
+          action: taskAction,
+          data: { domain: this.ldapDomain },
+          extra: {
+            title: this.$t("action." + taskAction),
+            isNotificationHidden: true,
+            eventId,
+          },
+        })
+      );
+      const err = res[0];
+      if (err) {
+        console.error(`error creating task ${taskAction}`, err);
+        this.error.listDomainGroups = this.getErrorMessage(err);
+        this.loading.listDomainGroups = false;
+        return;
+      }
+    },
+    listDomainGroupsAborted(taskResult, taskContext) {
+      console.error(`${taskContext.action} aborted`, taskResult);
+      this.error.listDomainGroups = this.$t("error.generic_error");
+      this.loading.listDomainGroups = false;
+    },
+    listDomainGroupsCompleted(taskContext, taskResult) {
+      // ignore a late answer for a domain that is no longer selected
+      if (taskContext.data.domain !== this.ldapDomain) {
+        return;
+      }
+      this.domainGroups = taskResult.output.groups.map((g) => g.group);
+      // NsComboBox does not refresh its selection when options change
+      this.adminGroupComboKey++;
+      this.loading.listDomainGroups = false;
     },
     async getStatus() {
       this.loading.getStatus = true;
@@ -334,6 +519,11 @@ export default {
       this.isLetsEncryptEnabled = config.lets_encrypt;
       this.isLetsEncryptCurrentlyEnabled = config.lets_encrypt;
       this.javaHeapMb = String(config.java_heap_mb || 1024);
+      this.ldapDomainList = config.ldap_domain_list;
+      this.ldapDomain = config.ldap_domain;
+      this.adminGroup = config.admin_group;
+      this.isLdapEnabled = Boolean(config.ldap_domain);
+      this.isLdapCurrentlyEnabled = this.isLdapEnabled;
 
       this.loading.getConfiguration = false;
       this.focusElement("host");
@@ -347,6 +537,14 @@ export default {
 
         if (isValidationOk) {
           this.focusElement("host");
+        }
+        isValidationOk = false;
+      }
+      if (this.isLdapEnabled && !this.ldapDomain) {
+        this.error.ldap_domain = "common.required";
+
+        if (isValidationOk) {
+          this.focusElement("ldap_domain");
         }
         isValidationOk = false;
       }
@@ -406,6 +604,8 @@ export default {
             host: this.host,
             lets_encrypt: this.isLetsEncryptEnabled,
             java_heap_mb: parseInt(this.javaHeapMb, 10),
+            ldap_domain: this.isLdapEnabled ? this.ldapDomain : "",
+            admin_group: this.isLdapEnabled ? this.adminGroup : "",
           },
           extra: {
             title: this.$t("settings.instance_configuration", {
