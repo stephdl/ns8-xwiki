@@ -84,7 +84,9 @@
               value="ldapEnabled"
               :label="$t('settings.ldap_login')"
               v-model="isLdapEnabled"
-              :disabled="stillLoading"
+              :disabled="
+                stillLoading || (!ldapDomainList.length && !isLdapEnabled)
+              "
               class="mg-bottom"
             >
               <template #tooltip>
@@ -97,18 +99,18 @@
                 $t("settings.enabled")
               }}</template>
             </NsToggle>
+            <NsInlineNotification
+              v-if="!loading.getConfiguration && !ldapDomainList.length"
+              kind="warning"
+              :title="$t('settings.no_user_domain_title')"
+              :description="$t('settings.no_user_domain_description')"
+              :actionLabel="$t('settings.go_to_domains')"
+              @action="goToDomains"
+              :showCloseButton="false"
+              class="maxwidth"
+            />
             <template v-if="isLdapEnabled">
-              <NsInlineNotification
-                v-if="!loading.getConfiguration && !ldapDomainList.length"
-                kind="warning"
-                :title="$t('settings.no_user_domain_title')"
-                :description="$t('settings.no_user_domain_description')"
-                :actionLabel="$t('settings.go_to_domains')"
-                @action="goToDomains"
-                :showCloseButton="false"
-                class="maxwidth"
-              />
-              <template v-else>
+              <template v-if="ldapDomainList.length">
                 <!-- NsComboBox keeps its first options: rebuild it when the domain list changes -->
                 <NsComboBox
                   :key="ldapDomainList.join(',')"
@@ -415,6 +417,9 @@ export default {
       }
     },
     listDomainGroupsAborted(taskResult, taskContext) {
+      if (taskContext.data.domain !== this.ldapDomain) {
+        return;
+      }
       console.error(`${taskContext.action} aborted`, taskResult);
       this.error.listDomainGroups = this.$t("error.generic_error");
       this.loading.listDomainGroups = false;
@@ -543,7 +548,8 @@ export default {
       if (this.isLdapEnabled && !this.ldapDomain) {
         this.error.ldap_domain = "common.required";
 
-        if (isValidationOk) {
+        // the combo box is not rendered when the cluster has no user domain
+        if (isValidationOk && this.$refs.ldap_domain) {
           this.focusElement("ldap_domain");
         }
         isValidationOk = false;
