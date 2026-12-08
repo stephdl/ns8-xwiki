@@ -16,10 +16,26 @@ and improve it.
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    B[Browser] -- "https://host/" --> T["Traefik :443"] --> X
+    subgraph NS8["NS8 node"]
+        T
+        subgraph P["rootless pod"]
+            X["xwiki-app<br/>Tomcat"] --> D["mariadb-app"]
+        end
+        X -. "accountprovider" .-> L["LDAP proxy"]
+    end
+```
+
 | Container | Image |
 |-----------|-------|
-| `xwiki-app` | `docker.io/xwiki:18.5.0-mariadb-tomcat` |
-| `mariadb-app` | `docker.io/mariadb:11.4.12` |
+| `xwiki-app` | `docker.io/xwiki` MariaDB/Tomcat flavour |
+| `mariadb-app` | `docker.io/mariadb` |
+
+The exact tags are in [build-images.sh](build-images.sh). See
+[docs/architecture.md](docs/architecture.md) for the network, the configuration files,
+the superadmin password and the backup.
 
 Configuration files mounted into the XWiki container at startup:
 
@@ -141,8 +157,8 @@ Example:
 ```
 CONTAINER ID  IMAGE                                    COMMAND               CREATED        STATUS        NAMES
 ...           localhost/podman-pause:...               ...                   9 minutes ago  Up 9 minutes  xwiki-infra
-...           docker.io/xwiki:18.5.0-mariadb-tomcat   catalina.sh run       9 minutes ago  Up 9 minutes  xwiki-app
-...           docker.io/mariadb:11.4.12                --character-set-...   9 minutes ago  Up 9 minutes  mariadb-app
+...           docker.io/xwiki:18.10.0-mariadb-tomcat  catalina.sh run       9 minutes ago  Up 9 minutes  xwiki-app
+...           docker.io/mariadb:11.4.14                --character-set-...   9 minutes ago  Up 9 minutes  mariadb-app
 ```
 
 Inspect environment inside the XWiki container:
