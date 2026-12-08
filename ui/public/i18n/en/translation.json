@@ -19,10 +19,18 @@
     "no_services": "No services",
     "no_images": "No images",
     "no_volumes": "No volumes",
-    "xwiki_webapp": "xwiki webapp",
     "not_configured": "Not configured",
-    "open_webapp": "Open xwiki",
-    "configure": "Configure"
+    "open_webapp": "Open XWiki",
+    "configure": "Configure",
+    "all_services_running": "All services are running",
+    "application": "Application",
+    "failed_services": "Failed services",
+    "go_to_node_details": "Go to node details",
+    "restart_application": "Restart application",
+    "restart_module_warning": "Are you sure you want to restart {name}? The service will be briefly unavailable during the restart.",
+    "search_images": "Search images",
+    "search_volumes": "Search volumes",
+    "webapp": "XWiki web application"
   },
   "settings": {
     "title": "Settings",
@@ -42,7 +50,15 @@
     "java_heap_mb_description": "Maximum memory allocated to XWiki (Tomcat JVM). Increase if XWiki is slow or shows out-of-memory errors.",
     "ldap_domain": "LDAP user domain",
     "ldap_domain_placeholder": "Select or type a domain",
-    "ldap_domain_none": "None (built-in authentication)"
+    "ldap_domain_none": "None (built-in authentication)",
+    "superadmin_account": "Superadmin account",
+    "change_superadmin_password": "Change the superadmin password",
+    "superadmin_password": "Password of the superadmin account",
+    "superadmin_password_confirm": "Confirm password",
+    "superadmin_password_too_weak": "Use at least 8 characters with lowercase and uppercase letters, a number and a symbol",
+    "superadmin_password_mismatch": "Passwords do not match",
+    "superadmin_password_invalid_char": "The password cannot contain line breaks or control characters",
+    "superadmin_password_edge_space": "The password cannot start or end with a space"
   },
   "about": {
     "title": "About"
@@ -58,7 +74,8 @@
     "get-name": "Get name",
     "list-backup-repositories": "List backup repositories",
     "list-backups": "List backups",
-    "list-installed-modules": "List installed modules"
+    "list-installed-modules": "List installed modules",
+    "restart-module": "Restart module"
   },
   "error": {
     "error": "Error",

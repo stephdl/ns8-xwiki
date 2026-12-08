@@ -19,10 +19,18 @@
     "no_services": "No hay servicios",
     "no_images": "No hay imágenes",
     "no_volumes": "No hay volúmenes",
-    "xwiki_webapp": "Aplicación web xwiki",
     "not_configured": "No configurado",
     "open_webapp": "Abrir xwiki",
-    "configure": "Configurar"
+    "configure": "Configurar",
+    "all_services_running": "Todos los servicios están en ejecución",
+    "application": "Aplicación",
+    "failed_services": "Servicios con errores",
+    "go_to_node_details": "Ir a los detalles del nodo",
+    "restart_application": "Reiniciar la aplicación",
+    "restart_module_warning": "¿Seguro que desea reiniciar {name}? El servicio no estará disponible brevemente durante el reinicio.",
+    "search_images": "Buscar imágenes",
+    "search_volumes": "Buscar volúmenes",
+    "webapp": "Aplicación web XWiki"
   },
   "settings": {
     "title": "Ajustes",
@@ -42,7 +50,15 @@
     "java_heap_mb_description": "Memoria máxima asignada a XWiki (Tomcat JVM). Aumente si XWiki va lento o muestra errores de falta de memoria.",
     "ldap_domain": "Dominio de usuario LDAP",
     "ldap_domain_placeholder": "Seleccione o escriba un dominio",
-    "ldap_domain_none": "Ninguno (autenticación integrada)"
+    "ldap_domain_none": "Ninguno (autenticación integrada)",
+    "superadmin_account": "Cuenta superadmin",
+    "change_superadmin_password": "Cambiar la contraseña de superadmin",
+    "superadmin_password": "Contraseña de la cuenta superadmin",
+    "superadmin_password_confirm": "Confirmar contraseña",
+    "superadmin_password_too_weak": "Use al menos 8 caracteres con minúsculas, mayúsculas, un número y un símbolo",
+    "superadmin_password_mismatch": "Las contraseñas no coinciden",
+    "superadmin_password_invalid_char": "La contraseña no puede contener saltos de línea ni caracteres de control",
+    "superadmin_password_edge_space": "La contraseña no puede empezar ni terminar con un espacio"
   },
   "about": {
     "title": "Acerca de"
@@ -58,7 +74,8 @@
     "get-name": "Obtener el nombre",
     "list-backup-repositories": "Mostrar repositorios de la copia de seguridad",
     "list-backups": "Mostrar las copias de seguridad",
-    "list-installed-modules": "Lista de módulos instalados"
+    "list-installed-modules": "Lista de módulos instalados",
+    "restart-module": "Reiniciar módulo"
   },
   "error": {
     "error": "Error",

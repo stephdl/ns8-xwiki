@@ -24,5 +24,8 @@ config["lets_encrypt"] = agent.get_route(os.environ['MODULE_ID']).get('lets_encr
 # JVM heap size
 config["java_heap_mb"] = int(os.getenv("JAVA_HEAP_MB", 1024))
 
+# The password itself is never returned
+config["superadmin_password_set"] = os.getenv("SUPERADMIN_PASSWORD_SET") == "True"
+
 # Dump the configuration to stdout
 json.dump(config, fp=sys.stdout)

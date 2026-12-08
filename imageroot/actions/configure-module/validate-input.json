@@ -33,6 +33,11 @@
             "minimum": 1024,
             "maximum": 8192,
             "default": 1024
+        },
+        "superadmin_password": {
+            "type": "string",
+            "description": "New password of the XWiki superadmin account. Omit to keep the current one.",
+            "minLength": 8
         }
     }
 }

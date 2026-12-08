@@ -19,10 +19,18 @@
     "no_services": "Keine Dienste",
     "no_images": "Keine Abbilder",
     "no_volumes": "keine Volumen",
-    "xwiki_webapp": "xwiki Webanwendung",
     "not_configured": "Nicht konfiguriert",
     "open_webapp": "xwiki öffnen",
-    "configure": "Konfigurieren"
+    "configure": "Konfigurieren",
+    "all_services_running": "Alle Dienste laufen",
+    "application": "Anwendung",
+    "failed_services": "Fehlgeschlagene Dienste",
+    "go_to_node_details": "Zu den Knotendetails",
+    "restart_application": "Anwendung neu starten",
+    "restart_module_warning": "Möchten Sie {name} wirklich neu starten? Der Dienst ist während des Neustarts kurz nicht verfügbar.",
+    "search_images": "Images suchen",
+    "search_volumes": "Volumes suchen",
+    "webapp": "XWiki-Webanwendung"
   },
   "settings": {
     "title": "Einstellungen",
@@ -42,7 +50,15 @@
     "java_heap_mb_description": "Maximaler Arbeitsspeicher für XWiki (Tomcat JVM). Erhöhen, wenn XWiki langsam ist oder Speicherfehler zeigt.",
     "ldap_domain": "LDAP-Benutzerdomäne",
     "ldap_domain_placeholder": "Domäne auswählen oder eingeben",
-    "ldap_domain_none": "Keine (integrierte Authentifizierung)"
+    "ldap_domain_none": "Keine (integrierte Authentifizierung)",
+    "superadmin_account": "Superadmin-Konto",
+    "change_superadmin_password": "Passwort von superadmin ändern",
+    "superadmin_password": "Passwort des Kontos superadmin",
+    "superadmin_password_confirm": "Passwort bestätigen",
+    "superadmin_password_too_weak": "Verwenden Sie mindestens 8 Zeichen mit Klein- und Großbuchstaben, einer Ziffer und einem Sonderzeichen",
+    "superadmin_password_mismatch": "Die Passwörter stimmen nicht überein",
+    "superadmin_password_invalid_char": "Das Passwort darf keine Zeilenumbrüche oder Steuerzeichen enthalten",
+    "superadmin_password_edge_space": "Das Passwort darf nicht mit einem Leerzeichen beginnen oder enden"
   },
   "about": {
     "title": "Über"
@@ -58,7 +74,8 @@
     "get-name": "Name abrufen",
     "list-backup-repositories": "Liste der Datensicherungs-Speicherort",
     "list-backups": "Datensicherungen auflisten",
-    "list-installed-modules": "installierte Module auflisten"
+    "list-installed-modules": "installierte Module auflisten",
+    "restart-module": "Modul neu starten"
   },
   "error": {
     "error": "Fehler",

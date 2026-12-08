@@ -1,5 +1,6 @@
 {
   "name": "xwiki",
+  "upstream_name": "XWiki version set automatically",
   "description": {
     "en": "XWiki is a free and open source wiki platform to build a structured knowledge base, with a rich editor and page history",
     "fr": "XWiki est une plateforme wiki libre et open source pour construire une base de connaissances structurée, avec un éditeur riche et l'historique des pages",
