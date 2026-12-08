@@ -118,8 +118,10 @@ def extension_installed():
         ).stdout.strip()
     except subprocess.CalledProcessError:
         return False
-    repository = os.path.join(mountpoint, 'data', 'extension', 'repository')
-    return os.path.isdir(os.path.join(repository, 'org%2Exwiki%2Econtrib%2Eldap%3Aldap-authenticator'))
+    path = os.path.join(mountpoint, 'data', 'extension', 'repository',
+                        'org%2Exwiki%2Econtrib%2Eldap%3Aldap-authenticator')
+    # A failed install can leave the directory behind with nothing in it
+    return os.path.isdir(path) and bool(os.listdir(path))
 
 
 def find_group_dn(odom, group):
