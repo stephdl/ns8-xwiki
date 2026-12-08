@@ -36,14 +36,42 @@ The pod is created with:
 ```
 
 This allows XWiki to connect to the NS8 LDAP proxy on the host using the
-hostname `accountprovider`. LDAP and SMTP are **not** auto-configured —
-configure them manually through the XWiki administration UI after installation.
+hostname `accountprovider`. SMTP is **not** auto-configured: set it in the
+XWiki administration UI after installation.
+
+### LDAP login
+
+LDAP login is optional. With an empty `ldap_domain`, XWiki only knows its own
+accounts, as before.
+
+When `ldap_domain` is set, `configure-module` installs the
+[LDAP Authenticator](https://extensions.xwiki.org/xwiki/bin/view/Extension/LDAP/Authenticator/)
+extension through the Extension Manager REST API (`bin/install-ldap-extension`).
+It needs Internet access to the XWiki and Maven Central repositories the first
+time. The extension lands in the `xwiki-data` volume, so it survives restarts
+and is part of the backup.
+
+Then `bin/generate-xwiki-cfg` writes the `xwiki.authentication.ldap.*` keys
+from the domain read through ldapproxy. OpenLDAP users log in with `uid`,
+Samba AD users with `sAMAccountName`. The first login creates the
+`XWiki.<user>` profile, with name and email from the directory.
+
+`admin_group` is an optional group of the same domain. Its members join
+`XWiki.XWikiAdminGroup` at each login, and leave it when they leave the group.
+
+Local XWiki accounts keep working next to the domain users
+(`xwiki.authentication.ldap.trylocal=1`), and so does `superadmin`.
+
+If LDAP is turned off later, the domain users keep their profile and pages but
+have no local password. An administrator must set one in XWiki to give them
+access back.
 
 ### Config generation at startup
 
 `bin/generate-xwiki-cfg` (runs as `ExecStartPre` in `xwiki-app.service`):
 - sets `xwiki.home` to the public URL behind Traefik
 - sets `xwiki.superadminpassword` from `state/passwords.env`
+- sets or comments out the LDAP authentication keys (see LDAP login)
 - injects the default plugin list if `xwiki.cfg` predates the image-extraction fix
 
 `bin/generate-xwiki-properties` (runs as `ExecStartPre` in `xwiki-app.service`):
@@ -71,7 +99,9 @@ api-cli run configure-module --agent module/xwiki1 --data - <<EOF
 {
   "host": "xwiki.domain.com",
   "lets_encrypt": false,
-  "java_heap_mb": 1024
+  "java_heap_mb": 1024,
+  "ldap_domain": "ad.example.org",
+  "admin_group": "Domain Admins"
 }
 EOF
 ```
@@ -83,6 +113,8 @@ Parameters:
 | `host` | string | FQDN for XWiki (e.g. `xwiki.domain.com`) |
 | `lets_encrypt` | bool | Request a Let's Encrypt certificate |
 | `java_heap_mb` | int | JVM max heap in MB (1024–8192, default 1024) |
+| `ldap_domain` | string | User domain whose users can log in, empty for built-in accounts only |
+| `admin_group` | string | Group of `ldap_domain` whose members become XWiki administrators, empty for none |
 
 The command configures Traefik and restarts XWiki with the new settings.
 
