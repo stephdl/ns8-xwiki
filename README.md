@@ -83,7 +83,7 @@ Parameters:
 | `host` | string | FQDN for XWiki (e.g. `xwiki.domain.com`) |
 | `lets_encrypt` | bool | Request a Let's Encrypt certificate |
 | `java_heap_mb` | int | JVM max heap in MB (1024–8192, default 1024) |
-| `superadmin_password` | string | New password of the `superadmin` account. Omit to keep the current one. At least 8 characters with lowercase and uppercase letters, a number and a symbol |
+| `superadmin_password` | string | New password of the `superadmin` account. Omit to keep the current one. At least 8 characters with lowercase and uppercase letters, a number and a symbol. No space at the start or end, no control characters |
 
 The command configures Traefik and restarts XWiki with the new settings.
 
@@ -99,7 +99,8 @@ writes it into `xwiki.cfg` at each start. It is never shown back: if it is lost,
 set a new one from Settings.
 
 Until a password is chosen, `superadmin` keeps the random password generated at
-install time. Read it from the node if needed:
+install time. An instance updated from 1.1.4 or older also keeps its random
+password, and Settings only offers to change it. Read it from the node if needed:
 
 ```bash
 runagent -m xwiki1 grep XWIKI_SUPERADMIN_PASSWORD passwords.env
@@ -263,9 +264,11 @@ Use the FQDN the wiki will be served on:
 add-module ghcr.io/nethserver/xwiki:latest 1
 
 api-cli run configure-module --agent module/xwiki1 --data - <<'EOF'
-{"host":"wiki.example.org","lets_encrypt":true,"java_heap_mb":3072}
+{"host":"wiki.example.org","lets_encrypt":true,"java_heap_mb":3072,"superadmin_password":"Choose,Your0wn"}
 EOF
 ```
+
+Choose a real `superadmin_password`: it is the account used in step 6.
 
 Give the JVM some headroom: the schema migrations and the full Solr reindex that
 follow are the most memory-hungry moments in the life of the instance. The value
@@ -337,7 +340,7 @@ and the version shipped by this module. On a wiki with a long history this takes
 a while; do not interrupt it.
 
 Then open `https://wiki.example.org` and log in as `superadmin`, with the
-password from `state/passwords.env` (see [First login](#first-login)). XWiki
+password chosen in step 2 (see [First login](#first-login)). XWiki
 detects that the wiki content belongs to an older distribution and offers to
 upgrade the flavor. Accept it and review the page conflicts it reports rather
 than clicking through — pages customised on the source instance are the ones
