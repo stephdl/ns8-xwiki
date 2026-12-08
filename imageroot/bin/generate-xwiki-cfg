@@ -13,6 +13,8 @@
 #   - xwiki.authentication.*   (LDAP login against the LDAP_DOMAIN user domain)
 # Written atomically so a failure never leaves a partial file.
 
+import hashlib
+import json
 import sys
 import os
 import re
@@ -28,6 +30,7 @@ traefik_host = os.environ.get('TRAEFIK_HOST', '')
 ldap_domain = os.environ.get('LDAP_DOMAIN', '')
 admin_group = os.environ.get('ADMIN_GROUP', '')
 xwiki_cfg = os.path.join(STATE_DIR, 'xwiki.cfg')
+ldap_fingerprint = os.path.join(STATE_DIR, 'ldap-fingerprint')
 
 # Read XWIKI_SUPERADMIN_PASSWORD from state/passwords.env
 superadmin_password = ''
@@ -224,3 +227,13 @@ with open(tmpfile, 'w') as fp:
     os.fchmod(fp.fileno(), 0o600)
     fp.write(content)
 os.replace(tmpfile, xwiki_cfg)
+
+# events/user-domain-changed restarts XWiki only when these values differ
+if odom:
+    fingerprint = json.dumps([odom['port'], odom['base_dn'], odom['bind_dn'], odom['bind_password']])
+    with open(ldap_fingerprint + '.tmp', 'w') as fp:
+        os.fchmod(fp.fileno(), 0o600)
+        fp.write(hashlib.sha256(fingerprint.encode()).hexdigest())
+    os.replace(ldap_fingerprint + '.tmp', ldap_fingerprint)
+elif os.path.exists(ldap_fingerprint):
+    os.unlink(ldap_fingerprint)
