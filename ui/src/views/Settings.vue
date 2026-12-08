@@ -291,6 +291,8 @@ export default {
     },
     isChangePassword() {
       this.superadminPassword = "";
+      // NsPasswordInput does not emit on mount: forget the result of the previous fields
+      this.superadminPasswordValidation = null;
       this.error.superadmin_password = "";
       this.error.superadmin_password_confirm = "";
     },
@@ -406,6 +408,7 @@ export default {
       this.isSuperadminPasswordSet = config.superadmin_password_set;
       this.isChangePassword = false;
       this.superadminPassword = "";
+      this.superadminPasswordValidation = null;
 
       this.loading.getConfiguration = false;
       this.focusElement("host");
@@ -425,6 +428,7 @@ export default {
       if (this.isPasswordActive) {
         const v = this.superadminPasswordValidation;
         const isStrong =
+          this.superadminPassword &&
           v &&
           v.isLengthOk &&
           v.isLowercaseOk &&
