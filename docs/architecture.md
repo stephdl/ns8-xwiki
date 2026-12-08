@@ -62,7 +62,8 @@ At each start of `xwiki-app`, two scripts update these files:
   JavaScript links point to the Tomcat backend and the browser cannot load them. It writes
   `xwiki.superadminpassword` from `passwords.env`, escaped for a Java properties file, and
   keeps `xwiki.cfg` in mode 0600. It also adds the default plugin list when `xwiki.cfg` has
-  none, which only happens on an instance created before the image extraction.
+  none. That happens only when `create-module` could not extract the file from the image: it
+  then leaves an empty file, and nothing extracts it again later.
 
 ### Systemd units
 

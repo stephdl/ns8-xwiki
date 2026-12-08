@@ -59,9 +59,8 @@ def xwiki_cfg_clear(text, key):
 
 
 if 'xwiki.plugins' not in content:
-    # File is empty or predates the image-extraction fix in create-module/20init_data.
-    # The update-module.d/10migrate_xwiki_cfg script re-extracts xwiki.cfg from the
-    # image at update time. If that hasn't run yet, inject the minimum plugin list
+    # create-module/20init_data leaves the file empty when it cannot extract it from
+    # the image, and nothing extracts it again later. Inject the minimum plugin list
     # so JSX/CssFX/SkinFile* plugins load and $xwiki.ssfx/$xwiki.jsfx are not null.
     content = xwiki_cfg_set(
         content,

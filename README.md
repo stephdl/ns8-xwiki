@@ -60,7 +60,7 @@ configure them manually through the XWiki administration UI after installation.
 `bin/generate-xwiki-cfg` (runs as `ExecStartPre` in `xwiki-app.service`):
 - sets `xwiki.home` to the public URL behind Traefik
 - sets `xwiki.superadminpassword` from `state/passwords.env`
-- injects the default plugin list if `xwiki.cfg` predates the image-extraction fix
+- injects the default plugin list if `xwiki.cfg` could not be extracted from the image at install time
 
 `bin/generate-xwiki-properties` (runs as `ExecStartPre` in `xwiki-app.service`):
 - ensures `extension.repositories` is present so the Extension Manager can
