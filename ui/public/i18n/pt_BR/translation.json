@@ -42,7 +42,17 @@
     "java_heap_mb_description": "Memória máxima alocada para o XWiki (Tomcat JVM). Aumente se o XWiki estiver lento ou apresentar erros de falta de memória.",
     "ldap_domain": "Domínio de usuário LDAP",
     "ldap_domain_placeholder": "Selecione ou digite um domínio",
-    "ldap_domain_none": "Nenhum (autenticação integrada)"
+    "ldap_domain_none": "Nenhum (autenticação integrada)",
+    "superadmin_account": "Conta superadmin",
+    "superadmin_account_info_title": "A conta superadmin",
+    "superadmin_account_info_first": "superadmin é a conta integrada do XWiki com todas as permissões. Entre com ela para executar o Distribution Wizard de um wiki novo. Escolha a senha agora: ela não poderá ser exibida depois.",
+    "superadmin_account_info_set": "superadmin é a conta integrada do XWiki com todas as permissões. A senha não pode ser exibida: defina uma nova se ela foi perdida.",
+    "change_superadmin_password": "Alterar a senha de superadmin",
+    "superadmin_password": "Senha da conta superadmin",
+    "superadmin_password_confirm": "Confirmar senha",
+    "superadmin_password_too_weak": "Use pelo menos 8 caracteres com letras minúsculas e maiúsculas, um número e um símbolo",
+    "superadmin_password_mismatch": "As senhas não coincidem",
+    "superadmin_password_invalid_char": "A senha não pode conter quebras de linha ou caracteres de controle"
   },
   "about": {
     "title": "Sobre"

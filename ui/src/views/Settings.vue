@@ -80,6 +80,60 @@
                 />
               </cv-column>
             </cv-row>
+            <!-- superadmin account -->
+            <h4 class="mg-bottom-md mg-top">
+              {{ $t("settings.superadmin_account") }}
+            </h4>
+            <NsInlineNotification
+              kind="info"
+              :title="$t('settings.superadmin_account_info_title')"
+              :description="
+                isSuperadminPasswordSet
+                  ? $t('settings.superadmin_account_info_set')
+                  : $t('settings.superadmin_account_info_first')
+              "
+              :showCloseButton="false"
+            />
+            <NsToggle
+              v-if="isSuperadminPasswordSet"
+              key="changeSuperadminPassword"
+              value="changeSuperadminPassword"
+              :label="$t('settings.change_superadmin_password')"
+              v-model="isChangePassword"
+              :disabled="stillLoading"
+              class="mg-bottom"
+            >
+              <template slot="text-left">{{
+                $t("settings.disabled")
+              }}</template>
+              <template slot="text-right">{{
+                $t("settings.enabled")
+              }}</template>
+            </NsToggle>
+            <NsPasswordInput
+              v-if="isPasswordActive"
+              key="superadminPassword"
+              v-model="superadminPassword"
+              :newPasswordLabel="$t('settings.superadmin_password')"
+              :confirmPasswordLabel="$t('settings.superadmin_password_confirm')"
+              :newPasswordInvalidMessage="$t(error.superadmin_password)"
+              :confirmPasswordInvalidMessage="
+                $t(error.superadmin_password_confirm)
+              "
+              :passwordHideLabel="core.$t('password.hide_password')"
+              :passwordShowLabel="core.$t('password.show_password')"
+              :lengthLabel="core.$t('password.long_enough')"
+              :lowercaseLabel="core.$t('password.lowercase_letter')"
+              :uppercaseLabel="core.$t('password.uppercase_letter')"
+              :numberLabel="core.$t('password.number')"
+              :symbolLabel="core.$t('password.symbol')"
+              :equalLabel="core.$t('password.equal')"
+              :focus="focusPasswordField"
+              :minLength="8"
+              :disabled="stillLoading"
+              @passwordValidation="onSuperadminPasswordValidation"
+              class="mg-bottom maxwidth"
+            />
             <!-- advanced options -->
             <cv-accordion ref="accordion" class="maxwidth mg-bottom">
               <cv-accordion-item :open="toggleAccordion[0]">
@@ -201,6 +255,11 @@ export default {
       isLetsEncryptCurrentlyEnabled: false,
       javaHeapMb: "1024",
       toggleAccordion: [false],
+      superadminPassword: "",
+      isSuperadminPasswordSet: false,
+      isChangePassword: false,
+      superadminPasswordValidation: null,
+      focusPasswordField: { element: "" },
       loading: {
         getConfiguration: false,
         configureModule: false,
@@ -212,6 +271,8 @@ export default {
         host: "",
         lets_encrypt: "",
         java_heap_mb: "",
+        superadmin_password: "",
+        superadmin_password_confirm: "",
         getStatus: "",
       },
     };
@@ -224,6 +285,24 @@ export default {
         this.loading.configureModule ||
         this.loading.getStatus
       );
+    },
+    isPasswordActive() {
+      // before the configuration loads every instance looks unconfigured
+      if (this.loading.getConfiguration) {
+        return false;
+      }
+      return !this.isSuperadminPasswordSet || this.isChangePassword;
+    },
+  },
+  watch: {
+    superadminPassword() {
+      this.error.superadmin_password = "";
+      this.error.superadmin_password_confirm = "";
+    },
+    isChangePassword() {
+      this.superadminPassword = "";
+      this.error.superadmin_password = "";
+      this.error.superadmin_password_confirm = "";
     },
   },
   created() {
@@ -334,6 +413,9 @@ export default {
       this.isLetsEncryptEnabled = config.lets_encrypt;
       this.isLetsEncryptCurrentlyEnabled = config.lets_encrypt;
       this.javaHeapMb = String(config.java_heap_mb || 1024);
+      this.isSuperadminPasswordSet = config.superadmin_password_set;
+      this.isChangePassword = false;
+      this.superadminPassword = "";
 
       this.loading.getConfiguration = false;
       this.focusElement("host");
@@ -350,7 +432,35 @@ export default {
         }
         isValidationOk = false;
       }
+      if (this.isPasswordActive) {
+        const v = this.superadminPasswordValidation;
+        const isStrong =
+          v &&
+          v.isLengthOk &&
+          v.isLowercaseOk &&
+          v.isUppercaseOk &&
+          v.isNumberOk &&
+          v.isSymbolOk;
+        if (!isStrong) {
+          this.error.superadmin_password =
+            "settings.superadmin_password_too_weak";
+          if (isValidationOk) {
+            this.focusPasswordField = { element: "newPassword" };
+          }
+          isValidationOk = false;
+        } else if (!v.isEqualOk) {
+          this.error.superadmin_password_confirm =
+            "settings.superadmin_password_mismatch";
+          if (isValidationOk) {
+            this.focusPasswordField = { element: "confirmPassword" };
+          }
+          isValidationOk = false;
+        }
+      }
       return isValidationOk;
+    },
+    onSuperadminPasswordValidation(validation) {
+      this.superadminPasswordValidation = validation;
     },
     configureModuleValidationFailed(validationErrors) {
       this.loading.configureModule = false;
@@ -366,7 +476,11 @@ export default {
           // set i18n error message
           this.error[param] = this.$t("settings." + validationError.error);
           if (!focusAlreadySet) {
-            this.focusElement(param);
+            if (param === "superadmin_password") {
+              this.focusPasswordField = { element: "newPassword" };
+            } else {
+              this.focusElement(param);
+            }
             focusAlreadySet = true;
           }
         }
@@ -399,14 +513,18 @@ export default {
         `${taskAction}-completed-${eventId}`,
         this.configureModuleCompleted
       );
+      const data = {
+        host: this.host,
+        lets_encrypt: this.isLetsEncryptEnabled,
+        java_heap_mb: parseInt(this.javaHeapMb, 10),
+      };
+      if (this.isPasswordActive) {
+        data.superadmin_password = this.superadminPassword;
+      }
       const res = await to(
         this.createModuleTaskForApp(this.instanceName, {
           action: taskAction,
-          data: {
-            host: this.host,
-            lets_encrypt: this.isLetsEncryptEnabled,
-            java_heap_mb: parseInt(this.javaHeapMb, 10),
-          },
+          data,
           extra: {
             title: this.$t("settings.instance_configuration", {
               instance: this.instanceName,

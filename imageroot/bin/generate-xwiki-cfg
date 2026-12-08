@@ -47,7 +47,8 @@ def xwiki_cfg_set(text, key, value):
     pattern = re.compile(r'^#? ?' + re.escape(key) + r' ?=.*$', re.MULTILINE)
     replacement = f'{key}={value}'
     if pattern.search(text):
-        return pattern.sub(replacement, text)
+        # A function keeps backslashes in the value literal
+        return pattern.sub(lambda _: replacement, text)
     return text.rstrip('\n') + '\n' + replacement + '\n'
 
 
@@ -91,9 +92,12 @@ else:
 
 # Superadmin password (enables programmatic API access)
 if superadmin_password:
-    content = xwiki_cfg_set(content, 'xwiki.superadminpassword', superadmin_password)
+    # xwiki.cfg is read as a Java properties file: backslash is the escape character
+    content = xwiki_cfg_set(content, 'xwiki.superadminpassword', superadmin_password.replace('\\', '\\\\'))
 
 tmpfile = xwiki_cfg + '.tmp'
 with open(tmpfile, 'w') as fp:
+    # It holds the superadmin password
+    os.fchmod(fp.fileno(), 0o600)
     fp.write(content)
 os.replace(tmpfile, xwiki_cfg)

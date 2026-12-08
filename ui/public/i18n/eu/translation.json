@@ -42,7 +42,17 @@
     "java_heap_mb_description": "XWiki-ri esleitutako gehienezko memoria (Tomcat JVM). Handitu XWiki motel badabil edo memoria-errorerik erakusten badu.",
     "ldap_domain": "LDAP erabiltzaile-domeinua",
     "ldap_domain_placeholder": "Aukeratu edo idatzi domeinu bat",
-    "ldap_domain_none": "Bat ere ez (barneko autentifikazioa)"
+    "ldap_domain_none": "Bat ere ez (barneko autentifikazioa)",
+    "superadmin_account": "superadmin kontua",
+    "superadmin_account_info_title": "superadmin kontua",
+    "superadmin_account_info_first": "superadmin XWikiren kontu integratua da, baimen guztiekin. Erabili wiki berri baten Distribution Wizard exekutatzeko. Aukeratu orain bere pasahitza: ezin izango da geroago erakutsi.",
+    "superadmin_account_info_set": "superadmin XWikiren kontu integratua da, baimen guztiekin. Bere pasahitza ezin da erakutsi: ezarri berri bat galdu baduzu.",
+    "change_superadmin_password": "Aldatu superadmin pasahitza",
+    "superadmin_password": "superadmin kontuaren pasahitza",
+    "superadmin_password_confirm": "Berretsi pasahitza",
+    "superadmin_password_too_weak": "Erabili gutxienez 8 karaktere, minuskulak, maiuskulak, zenbaki bat eta ikur bat",
+    "superadmin_password_mismatch": "Pasahitzak ez datoz bat",
+    "superadmin_password_invalid_char": "Pasahitzak ezin du lerro-jauzirik edo kontrol-karaktererik izan"
   },
   "about": {
     "title": "Honi buruz"

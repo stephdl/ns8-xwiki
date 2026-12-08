@@ -42,7 +42,17 @@
     "java_heap_mb_description": "Maximum memory allocated to XWiki (Tomcat JVM). Increase if XWiki is slow or shows out-of-memory errors.",
     "ldap_domain": "LDAP user domain",
     "ldap_domain_placeholder": "Select or type a domain",
-    "ldap_domain_none": "None (built-in authentication)"
+    "ldap_domain_none": "None (built-in authentication)",
+    "superadmin_account": "Superadmin account",
+    "superadmin_account_info_title": "The superadmin account",
+    "superadmin_account_info_first": "superadmin is the XWiki built-in account with every right. Log in with it to run the Distribution Wizard of a new wiki. Choose its password now: it cannot be displayed later.",
+    "superadmin_account_info_set": "superadmin is the XWiki built-in account with every right. Its password cannot be displayed: set a new one if it is lost.",
+    "change_superadmin_password": "Change the superadmin password",
+    "superadmin_password": "Password of the superadmin account",
+    "superadmin_password_confirm": "Confirm password",
+    "superadmin_password_too_weak": "Use at least 8 characters with lowercase and uppercase letters, a number and a symbol",
+    "superadmin_password_mismatch": "Passwords do not match",
+    "superadmin_password_invalid_char": "The password cannot contain line breaks or control characters"
   },
   "about": {
     "title": "About"
