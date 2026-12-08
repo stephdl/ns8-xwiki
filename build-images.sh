@@ -17,7 +17,7 @@ reponame="xwiki"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
-xwiki_image="docker.io/xwiki:18.9.0-mariadb-tomcat"
+xwiki_image="docker.io/xwiki:18.10.0-mariadb-tomcat"
 mariadb_image="docker.io/mariadb:11.4.14"
 
 # Show the XWiki version in the About page: the module version does not tell it
