@@ -162,7 +162,11 @@ if ldap_domain:
         # configure-module installs it right after the first start, then restarts XWiki
         print("LDAP authenticator not installed yet, built-in authentication for now", file=sys.stderr)
     else:
-        odom = Ldapproxy().get_domain(ldap_domain)
+        try:
+            odom = Ldapproxy().get_domain(ldap_domain)
+        except Exception as ex:
+            # XWiki must start even when the domain is unreachable, local accounts still work
+            print(agent.SD_WARNING + f"Cannot read user domain {ldap_domain}: {ex}", file=sys.stderr)
         if not odom:
             print(agent.SD_WARNING + f"User domain {ldap_domain} not found, built-in authentication only", file=sys.stderr)
 
@@ -192,7 +196,11 @@ if odom:
         'xwiki.authentication.ldap.ssl': '0',
     }
     if admin_group:
-        group_dn = find_group_dn(odom, admin_group)
+        try:
+            group_dn = find_group_dn(odom, admin_group)
+        except Exception as ex:
+            print(agent.SD_WARNING + f"Cannot look up group {admin_group}: {ex}", file=sys.stderr)
+            group_dn = None
         if group_dn:
             # A pipe separates two mappings in this value
             ldap_settings['xwiki.authentication.ldap.group_mapping'] = \
