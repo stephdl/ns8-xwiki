@@ -18,3 +18,11 @@ agent.set_env("TRAEFIK_HOST", host)
 java_heap_mb = int(data.get("java_heap_mb", 1024))
 agent.set_env("JAVA_HEAP_MB", java_heap_mb)
 agent.set_env("JAVA_OPTS", f"-Xmx{java_heap_mb}m -Xms{java_heap_mb}m")
+
+# Empty domain: XWiki keeps its built-in accounts only
+ldap_domain = data.get("ldap_domain", "")
+agent.set_env("LDAP_DOMAIN", ldap_domain)
+agent.set_env("ADMIN_GROUP", data.get("admin_group", "") if ldap_domain else "")
+# After a restore the domain may not be back yet: events/user-domain-changed binds it later
+if not agent.bind_user_domains([ldap_domain] if ldap_domain else []):
+    print(agent.SD_WARNING + f"Cannot bind user domain {ldap_domain}", file=sys.stderr)

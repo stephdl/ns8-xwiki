@@ -20,6 +20,8 @@ for evar in [
         "TRAEFIK_HOST",
         "JAVA_HEAP_MB",
         "JAVA_OPTS",
+        "LDAP_DOMAIN",
+        "ADMIN_GROUP",
     ]:
     if evar in original_environment:
         agent.set_env(evar, original_environment[evar])

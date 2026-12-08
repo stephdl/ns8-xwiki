@@ -10,14 +10,23 @@
 # and modifies individual properties in place:
 #   - xwiki.home               (public URL behind Traefik)
 #   - xwiki.superadminpassword (from state/passwords.env)
+#   - xwiki.authentication.*   (LDAP login against the LDAP_DOMAIN user domain)
 # Written atomically so a failure never leaves a partial file.
 
 import sys
 import os
 import re
+import subprocess
+
+import ldap3.utils.conv
+import agent
+from agent.ldapproxy import Ldapproxy
+from agent.ldapclient import Ldapclient
 
 STATE_DIR = os.environ['AGENT_STATE_DIR']
 traefik_host = os.environ.get('TRAEFIK_HOST', '')
+ldap_domain = os.environ.get('LDAP_DOMAIN', '')
+admin_group = os.environ.get('ADMIN_GROUP', '')
 xwiki_cfg = os.path.join(STATE_DIR, 'xwiki.cfg')
 
 # Read XWIKI_SUPERADMIN_PASSWORD from state/passwords.env
@@ -47,14 +56,15 @@ def xwiki_cfg_set(text, key, value):
     pattern = re.compile(r'^#? ?' + re.escape(key) + r' ?=.*$', re.MULTILINE)
     replacement = f'{key}={value}'
     if pattern.search(text):
-        return pattern.sub(replacement, text)
+        # A function, not a string: re.sub would read the backslashes of the value as escapes
+        return pattern.sub(lambda m: replacement, text)
     return text.rstrip('\n') + '\n' + replacement + '\n'
 
 
 def xwiki_cfg_clear(text, key):
-    """Comment out a property (disable it)."""
-    pattern = re.compile(r'^(' + re.escape(key) + r' ?=.*)$', re.MULTILINE)
-    return pattern.sub(r'# \1', text)
+    """Comment out a property (disable it), dropping its value so no secret stays behind."""
+    pattern = re.compile(r'^' + re.escape(key) + r' ?=.*$', re.MULTILINE)
+    return pattern.sub(lambda m: f'# {key}=', text)
 
 
 if 'xwiki.plugins' not in content:
@@ -93,7 +103,114 @@ else:
 if superadmin_password:
     content = xwiki_cfg_set(content, 'xwiki.superadminpassword', superadmin_password)
 
+
+def cfg_escape(value):
+    """xwiki.cfg is read as a Java properties file: backslash is the escape character."""
+    return value.replace('\\', '\\\\')
+
+
+def extension_installed():
+    """True once install-ldap-extension has put the authenticator in the xwiki-data volume."""
+    try:
+        mountpoint = subprocess.run(
+            ['podman', 'volume', 'inspect', '--format', '{{.Mountpoint}}', 'xwiki-data'],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except subprocess.CalledProcessError:
+        return False
+    repository = os.path.join(mountpoint, 'data', 'extension', 'repository')
+    return os.path.isdir(os.path.join(repository, 'org%2Exwiki%2Econtrib%2Eldap%3Aldap-authenticator'))
+
+
+def find_group_dn(odom, group):
+    """Return the DN of a group of the user domain, None if it does not exist."""
+    if odom['schema'] == 'ad':
+        group_filter = '(&(objectClass=group)(sAMAccountName={}))'
+    else:
+        group_filter = '(&(objectClass=posixGroup)(cn={}))'
+    escaped = ldap3.utils.conv.escape_filter_chars(group)
+    client = Ldapclient.factory(**odom)
+    # Its __enter__ returns None: the with block only closes the connection
+    with client:
+        response = client.ldapconn.search(odom['base_dn'], group_filter.format(escaped), attributes=['cn'])[2]
+    for entry in response:
+        if entry['type'] == 'searchResEntry':
+            return entry['dn']
+    return None
+
+
+LDAP_KEYS = [
+    'xwiki.authentication.authclass',
+    'xwiki.authentication.ldap',
+    'xwiki.authentication.ldap.server',
+    'xwiki.authentication.ldap.port',
+    'xwiki.authentication.ldap.base_DN',
+    'xwiki.authentication.ldap.bind_DN',
+    'xwiki.authentication.ldap.bind_pass',
+    'xwiki.authentication.ldap.UID_attr',
+    'xwiki.authentication.ldap.fields_mapping',
+    'xwiki.authentication.ldap.trylocal',
+    'xwiki.authentication.ldap.update_user',
+    'xwiki.authentication.ldap.mode_group_sync',
+    'xwiki.authentication.ldap.group_mapping',
+    'xwiki.authentication.ldap.ssl',
+]
+
+odom = None
+if ldap_domain:
+    if not extension_installed():
+        # configure-module installs it right after the first start, then restarts XWiki
+        print("LDAP authenticator not installed yet, built-in authentication for now", file=sys.stderr)
+    else:
+        odom = Ldapproxy().get_domain(ldap_domain)
+        if not odom:
+            print(agent.SD_WARNING + f"User domain {ldap_domain} not found, built-in authentication only", file=sys.stderr)
+
+if odom:
+    # The bind DN goes through Java MessageFormat: braces or quotes would be read as placeholders
+    if re.search(r"[{}']", odom['bind_dn']):
+        print(agent.SD_ERR + f"Unsupported characters in bind DN {odom['bind_dn']}", file=sys.stderr)
+        sys.exit(1)
+    # The bind password also goes through MessageFormat: quote it so it is taken literally
+    bind_pass = "'" + odom['bind_password'].replace("'", "''") + "'"
+    is_ad = odom['schema'] == 'ad'
+    ldap_settings = {
+        'xwiki.authentication.authclass': 'org.xwiki.contrib.ldap.XWikiLDAPAuthServiceImpl',
+        'xwiki.authentication.ldap': '1',
+        # Host address of the node, reachable from the pod network (see xwiki.service)
+        'xwiki.authentication.ldap.server': 'accountprovider',
+        'xwiki.authentication.ldap.port': str(odom['port']),
+        'xwiki.authentication.ldap.base_DN': odom['base_dn'],
+        'xwiki.authentication.ldap.bind_DN': odom['bind_dn'],
+        'xwiki.authentication.ldap.bind_pass': bind_pass,
+        'xwiki.authentication.ldap.UID_attr': 'sAMAccountName' if is_ad else 'uid',
+        'xwiki.authentication.ldap.fields_mapping': 'last_name=sn,first_name=givenName,email=mail',
+        # Local accounts such as Admin keep working next to the domain users
+        'xwiki.authentication.ldap.trylocal': '1',
+        'xwiki.authentication.ldap.update_user': '1',
+        'xwiki.authentication.ldap.mode_group_sync': 'always',
+        'xwiki.authentication.ldap.ssl': '0',
+    }
+    if admin_group:
+        group_dn = find_group_dn(odom, admin_group)
+        if group_dn:
+            # A pipe separates two mappings in this value
+            ldap_settings['xwiki.authentication.ldap.group_mapping'] = \
+                'XWiki.XWikiAdminGroup=' + group_dn.replace('\\', '\\\\').replace('|', '\\|')
+        else:
+            print(agent.SD_WARNING + f"Group {admin_group} not found in {ldap_domain}, no XWiki admin mapping", file=sys.stderr)
+    for key in LDAP_KEYS:
+        if key in ldap_settings:
+            content = xwiki_cfg_set(content, key, cfg_escape(ldap_settings[key]))
+        else:
+            content = xwiki_cfg_clear(content, key)
+else:
+    for key in LDAP_KEYS:
+        content = xwiki_cfg_clear(content, key)
+
 tmpfile = xwiki_cfg + '.tmp'
 with open(tmpfile, 'w') as fp:
+    # It holds the superadmin and LDAP bind passwords
+    os.fchmod(fp.fileno(), 0o600)
     fp.write(content)
 os.replace(tmpfile, xwiki_cfg)

@@ -16,5 +16,7 @@ renv = request['environment']
 configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='configure-module', data={
     "host": renv["TRAEFIK_HOST"],
     "java_heap_mb": int(renv.get("JAVA_HEAP_MB", 1024)),
+    "ldap_domain": renv.get("LDAP_DOMAIN", ""),
+    "admin_group": renv.get("ADMIN_GROUP", ""),
 })
 agent.assert_exp(configure_retval['exit_code'] == 0, "The configure-module subtask failed!")
