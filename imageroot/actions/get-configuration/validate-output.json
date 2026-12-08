@@ -4,7 +4,14 @@
     "$id": "http://nethserver.org/json-schema/task/output/xwiki/get-configuration",
     "description": "Get xwiki configuration output",
     "type": "object",
-    "required": ["host", "lets_encrypt", "java_heap_mb"],
+    "required": [
+        "host",
+        "lets_encrypt",
+        "java_heap_mb",
+        "ldap_domain",
+        "ldap_domain_list",
+        "admin_group"
+    ],
     "properties": {
         "host": {
             "type": "string"
@@ -16,6 +23,19 @@
             "type": "integer",
             "minimum": 256,
             "maximum": 8192
+        },
+        "ldap_domain": {
+            "type": "string"
+        },
+        "ldap_domain_list": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "User domains available on the cluster"
+        },
+        "admin_group": {
+            "type": "string"
         }
     }
 }

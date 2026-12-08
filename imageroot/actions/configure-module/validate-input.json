@@ -7,7 +7,9 @@
         {
             "host": "xwiki.domain.org",
             "lets_encrypt": true,
-            "java_heap_mb": 1024
+            "java_heap_mb": 1024,
+            "ldap_domain": "ad.example.org",
+            "admin_group": "domain admins"
         }
     ],
     "type": "object",
@@ -33,6 +35,16 @@
             "minimum": 1024,
             "maximum": 8192,
             "default": 1024
+        },
+        "ldap_domain": {
+            "type": "string",
+            "title": "User domain",
+            "description": "User domain whose users can log in to XWiki. Empty keeps the built-in XWiki accounts only."
+        },
+        "admin_group": {
+            "type": "string",
+            "title": "Administrators group",
+            "description": "Group of the user domain whose members become XWiki administrators. Empty for none. Requires ldap_domain."
         }
     }
 }

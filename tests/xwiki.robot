@@ -75,6 +75,29 @@ Check if a configuration without the host is refused
     # name goes to stderr, which Execute Command does not return here
     Should Contain    ${errors}    (root)_required
 
+Check if an unknown user domain is refused
+    ${errors}  ${rc} =    Execute Command
+    ...    api-cli run module/${module_id}/configure-module --data '{"host":"${TEST_HOST}","lets_encrypt":false,"ldap_domain":"missing.example.org"}'
+    ...    return_rc=True
+    # A validation step exits 1, only JSON Schema failures exit 10
+    Should Be Equal As Integers    ${rc}  1
+    Should Contain    ${errors}    ldap_domain_unknown
+
+Check if an admin group without user domain is refused
+    ${errors}  ${rc} =    Execute Command
+    ...    api-cli run module/${module_id}/configure-module --data '{"host":"${TEST_HOST}","lets_encrypt":false,"admin_group":"admins"}'
+    ...    return_rc=True
+    # A validation step exits 1, only JSON Schema failures exit 10
+    Should Be Equal As Integers    ${rc}  1
+    Should Contain    ${errors}    admin_group_needs_domain
+
+Check if the built-in authentication stays without user domain
+    # No domain: the LDAP keys stay commented out in xwiki.cfg
+    ${output}  ${rc} =    Execute Command
+    ...    runagent -m ${module_id} bash -c 'grep -c "^xwiki.authentication.ldap" $AGENT_STATE_DIR/xwiki.cfg'
+    ...    return_rc=True
+    Should Be Equal    ${output}    0
+
 Take screenshots of the module pages
     [Documentation]    Capture what cluster-admin shows, for the software center
     ...                entry. Tagged ui: the shared runner skips it unless

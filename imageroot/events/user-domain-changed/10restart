@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+# Restart XWiki when the domain port, bind credentials or base DN changed,
+# so generate-xwiki-cfg writes them again. A restart takes minutes.
+
+import hashlib
+import json
+import os
+import sys
+
+import agent
+from agent.ldapproxy import Ldapproxy
+
+event = json.load(sys.stdin)
+domain = os.getenv("LDAP_DOMAIN", "")
+if not domain or domain not in event.get("domains", [event.get("domain")]):
+    sys.exit(0)
+if "node_id" in event and str(event["node_id"]) != os.getenv("NODE_ID"):
+    sys.exit(0)  # another node's ldapproxy changed
+
+# After a restore the domain may come back after the module: bind it now,
+# the bind done by configure-module failed while the domain was missing.
+agent.bind_user_domains([domain])
+
+try:
+    odom = Ldapproxy().get_domain(domain)
+except Exception:
+    odom = None
+if odom:
+    # Same fingerprint as generate-xwiki-cfg
+    fingerprint = hashlib.sha256(json.dumps(
+        [odom['port'], odom['base_dn'], odom['bind_dn'], odom['bind_password']]).encode()).hexdigest()
+    try:
+        with open('ldap-fingerprint') as fp:
+            if fp.read() == fingerprint:
+                sys.exit(0)
+    except FileNotFoundError:
+        pass
+agent.run_helper("systemctl", "--user", "-T", "try-restart", "xwiki-app.service").check_returncode()

@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+
+#
+# Copyright (C) 2026 Nethesis S.r.l.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+import json
+import os
+import sys
+
+import agent
+from agent.ldapproxy import Ldapproxy
+
+data = json.load(sys.stdin)
+ldap_domain = data.get("ldap_domain", "")
+admin_group = data.get("admin_group", "")
+
+errors = []
+# An unknown domain would refuse every LDAP login. The current one is accepted:
+# restore and clone run before the domain may be back on the cluster.
+if ldap_domain and ldap_domain != os.getenv("LDAP_DOMAIN") and ldap_domain not in Ldapproxy().get_domains_list():
+    errors.append({'field': 'ldap_domain', 'parameter': 'ldap_domain', 'value': ldap_domain, 'error': 'ldap_domain_unknown'})
+if admin_group and not ldap_domain:
+    errors.append({'field': 'admin_group', 'parameter': 'admin_group', 'value': admin_group, 'error': 'admin_group_needs_domain'})
+
+if errors:
+    agent.set_status('validation-failed')
+    json.dump(errors, fp=sys.stdout)
+    sys.exit(1)
