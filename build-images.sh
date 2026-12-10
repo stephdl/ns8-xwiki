@@ -16,7 +16,7 @@ repobase="${REPOBASE:-ghcr.io/nethserver}"
 reponame="xwiki"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 xwiki_image="docker.io/xwiki:18.10.0-mariadb-tomcat"
 mariadb_image="docker.io/mariadb:11.4.14"
 
