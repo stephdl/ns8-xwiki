@@ -106,6 +106,12 @@ module pages of cluster-admin in `tests/outputs/browser/screenshot/`.
 Tests are in `tests/xwiki.robot` (Robot Framework). They run in order:
 install → configure → verify → uninstall.
 
+Unit tests of the `generate-xwiki-cfg` script are in `tests/unit/`. They need only podman:
+
+    tests/unit/run.sh
+
+They run on Python 3.11 and 3.13, the versions of the NS8 core, and the CI runs them before the image build.
+
 ## Translation
 
 Translated with [Weblate](https://hosted.weblate.org/projects/ns8/).
