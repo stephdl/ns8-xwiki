@@ -20,8 +20,8 @@ The output of the command returns the instance name, for example `xwiki1`.
 runs on. A stopped or failed service appears there. **Restart application** restarts the
 instance, the wiki is unavailable for a short time.
 
-**Settings** holds the host name, the Let's Encrypt certificate, the `superadmin` password and,
-under **Advanced**, the memory of XWiki.
+**Settings** holds the host name, the Let's Encrypt certificate, the `superadmin` password and
+the memory of XWiki. **Save** stays at the bottom of the screen and names the refused fields.
 
 **About** shows the module version and the XWiki version it runs.
 

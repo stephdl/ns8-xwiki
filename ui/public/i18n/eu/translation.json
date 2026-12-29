@@ -40,7 +40,6 @@
     "lets_encrypt": "LE ziurtagiria eskatu",
     "enabled": "Gaituta",
     "disabled": "Desgaituta",
-    "advanced": "Aurreratua",
     "configuring": "Konfiguratzen",
     "instance_configuration": "xwiki konfiguratu",
     "domain_already_used_in_traefik": "Domeinua jadanik traefik-en erabiltzen ari da",
@@ -58,7 +57,14 @@
     "superadmin_password_too_weak": "Erabili gutxienez 8 karaktere, minuskulak, maiuskulak, zenbaki bat eta ikur bat",
     "superadmin_password_mismatch": "Pasahitzak ez datoz bat",
     "superadmin_password_invalid_char": "Pasahitzak ezin du lerro-jauzirik edo kontrol-karaktererik izan",
-    "superadmin_password_edge_space": "Pasahitza ezin da hutsune batekin hasi edo amaitu"
+    "superadmin_password_edge_space": "Pasahitza ezin da hutsune batekin hasi edo amaitu",
+    "description": "Konfiguratu XWikiren web helbidea, superadmin pasahitza eta memoria",
+    "web_access": "Web sarbidea",
+    "web_access_description": "Wikiaren helbidea eta haren ziurtagiria.",
+    "superadmin_account_description": "superadmin kontuak eskubide guztiak ditu wikian. Erabili lehen saioa hasteko eta berreskuratzeko.",
+    "cancel_password_change": "Utzi pasahitz-aldaketa bertan behera",
+    "memory": "Memoria",
+    "java_heap_mb_out_of_range": "Sartu 1024 eta 8192 arteko balio bat"
   },
   "about": {
     "title": "Honi buruz"

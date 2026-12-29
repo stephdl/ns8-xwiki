@@ -40,7 +40,6 @@
     "lets_encrypt": "Request LE Certificate",
     "enabled": "Enabled",
     "disabled": "Disabled",
-    "advanced": "Advanced",
     "configuring": "Configuring",
     "instance_configuration": "Configure xwiki",
     "domain_already_used_in_traefik": "Domain already used in traefik",
@@ -58,7 +57,14 @@
     "superadmin_password_too_weak": "Use at least 8 characters with lowercase and uppercase letters, a number and a symbol",
     "superadmin_password_mismatch": "Passwords do not match",
     "superadmin_password_invalid_char": "The password cannot contain line breaks or control characters",
-    "superadmin_password_edge_space": "The password cannot start or end with a space"
+    "superadmin_password_edge_space": "The password cannot start or end with a space",
+    "description": "Configure the web address, the superadmin password and the memory of XWiki",
+    "web_access": "Web access",
+    "web_access_description": "The address of the wiki and its certificate.",
+    "superadmin_account_description": "The superadmin account has all rights on the wiki. Use it for the first login and for recovery.",
+    "cancel_password_change": "Cancel password change",
+    "memory": "Memory",
+    "java_heap_mb_out_of_range": "Enter a value between 1024 and 8192"
   },
   "about": {
     "title": "About"
