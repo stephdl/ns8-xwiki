@@ -82,9 +82,14 @@ The NS8 backup of the module holds the database, as a dump taken while XWiki run
 `xwiki-data` volume with the attachments and the extensions, and the configuration files.
 
 A restore brings all of them back, with the same host name and memory. The `superadmin`
-password comes back too. A clone copies the instance with the same settings.
+password comes back too. A clone or a move copies the instance with the same settings, host
+name included.
 
-After a restore or a clone, check the Let's Encrypt setting in **Settings**.
+Let's Encrypt is always off after a restore, a clone or a move, because the DNS record may not
+point to the node yet. Turn it on again in **Settings** once it does.
+
+A clone, or a restore next to the original, answers on the same host name as its source. Change
+the host name of one of them, or remove the one you do not need.
 
 ## Migrate from a bare metal installation
 

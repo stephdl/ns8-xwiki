@@ -7,9 +7,21 @@
 
 import agent
 import os
+import sys
+
+# create-module already set this one to False, and the core imports only missing variables
+source_env = agent.read_envfile("environment.clone-module")
+if "SUPERADMIN_PASSWORD_SET" in source_env:
+    agent.set_env("SUPERADMIN_PASSWORD_SET", source_env["SUPERADMIN_PASSWORD_SET"])
+
+# A never configured instance stays so
+if not os.environ.get("TRAEFIK_HOST"):
+    sys.exit(0)
 
 configure_retval = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='configure-module', data={
     "host": os.environ["TRAEFIK_HOST"],
+    # The DNS may still point to the source: a refused certificate would fail the whole clone
+    "lets_encrypt": False,
     "java_heap_mb": int(os.environ.get("JAVA_HEAP_MB", 1024)),
 })
 agent.assert_exp(configure_retval['exit_code'] == 0, "The configure-module subtask failed!")

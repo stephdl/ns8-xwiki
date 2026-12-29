@@ -126,6 +126,14 @@ the non secret variables. `40restore_database` imports the dump into `mysql-data
 temporary MariaDB container, without network, then `50traefik` runs `configure-module` with the
 saved host and heap size. That call creates the route again and starts the services.
 
+A clone or a move copies the state and the volumes, then calls `configure-module` too. It also
+takes `SUPERADMIN_PASSWORD_SET` from the source, because `create-module` already set it to
+`False` in the copy.
+
+All of them pass `lets_encrypt: false`: the DNS record may not point to the node yet, and a
+refused certificate would fail the whole task. A copy keeps the host name of its source, and an
+instance that was never configured stays so.
+
 ## Actions
 
 | Action | Purpose |
@@ -133,8 +141,8 @@ saved host and heap size. That call creates the route again and starts the servi
 | `create-module` | generate the passwords, copy `init.sql`, extract `xwiki.cfg` and `xwiki.properties` from the image |
 | `configure-module` | validate the host and the password, set the Traefik route, write the settings, restart the services |
 | `get-configuration` | host, Let's Encrypt, heap size and `superadmin_password_set`, never a password |
-| `restore-module` | restore the variables and the database, then run `configure-module` |
-| `clone-module` | run `configure-module` with the host and heap size of the source |
+| `restore-module` | restore the variables and the database, then run `configure-module` without Let's Encrypt |
+| `clone-module` | run `configure-module` with the host and heap size of the source, without Let's Encrypt |
 | `destroy-module` | placeholder only, see NethServer/dev#7058 |
 
 `update-module.d` holds two hooks: `10superadmin_password`, described above, and `20restart`,

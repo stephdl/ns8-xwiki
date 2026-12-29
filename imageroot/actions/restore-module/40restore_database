@@ -8,6 +8,11 @@
 set -e -o pipefail
 exec 1>&2 # Redirect any output to the journal (stderr)
 
+# A never configured instance has no database, so its backup has no dump
+if [ ! -e xwiki.sql ] && ! grep -q '^TRAEFIK_HOST=.' environment; then
+    exit 0
+fi
+
 declare -A passwords
 while IFS='=' read -r key value; do
     passwords[$key]=$value
