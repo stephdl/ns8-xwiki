@@ -40,7 +40,6 @@
     "lets_encrypt": "LE-Zertifikat anfordern",
     "enabled": "Aktiviert",
     "disabled": "Deaktiviert",
-    "advanced": "Erweitert",
     "configuring": "Wird konfiguriert",
     "instance_configuration": "xwiki konfigurieren",
     "domain_already_used_in_traefik": "Domain wird bereits in Traefik verwendet",
@@ -58,7 +57,14 @@
     "superadmin_password_too_weak": "Verwenden Sie mindestens 8 Zeichen mit Klein- und Großbuchstaben, einer Ziffer und einem Sonderzeichen",
     "superadmin_password_mismatch": "Die Passwörter stimmen nicht überein",
     "superadmin_password_invalid_char": "Das Passwort darf keine Zeilenumbrüche oder Steuerzeichen enthalten",
-    "superadmin_password_edge_space": "Das Passwort darf nicht mit einem Leerzeichen beginnen oder enden"
+    "superadmin_password_edge_space": "Das Passwort darf nicht mit einem Leerzeichen beginnen oder enden",
+    "description": "Webadresse, Passwort von superadmin und Arbeitsspeicher von XWiki konfigurieren",
+    "web_access": "Webzugriff",
+    "web_access_description": "Die Adresse des Wikis und ihr Zertifikat.",
+    "superadmin_account_description": "Das Konto superadmin hat alle Rechte im Wiki. Verwenden Sie es für die erste Anmeldung und zur Wiederherstellung.",
+    "cancel_password_change": "Passwortänderung abbrechen",
+    "memory": "Arbeitsspeicher",
+    "java_heap_mb_out_of_range": "Geben Sie einen Wert zwischen 1024 und 8192 ein"
   },
   "about": {
     "title": "Über"

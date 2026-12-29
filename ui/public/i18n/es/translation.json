@@ -40,7 +40,6 @@
     "lets_encrypt": "Solicitar certificado LE",
     "enabled": "Habilitado",
     "disabled": "Deshabilitado",
-    "advanced": "Avanzado",
     "configuring": "Configurando",
     "instance_configuration": "Configurar xwiki",
     "domain_already_used_in_traefik": "Dominio ya usado en traefik",
@@ -58,7 +57,14 @@
     "superadmin_password_too_weak": "Use al menos 8 caracteres con minúsculas, mayúsculas, un número y un símbolo",
     "superadmin_password_mismatch": "Las contraseñas no coinciden",
     "superadmin_password_invalid_char": "La contraseña no puede contener saltos de línea ni caracteres de control",
-    "superadmin_password_edge_space": "La contraseña no puede empezar ni terminar con un espacio"
+    "superadmin_password_edge_space": "La contraseña no puede empezar ni terminar con un espacio",
+    "description": "Configurar la dirección web, la contraseña de superadmin y la memoria de XWiki",
+    "web_access": "Acceso web",
+    "web_access_description": "La dirección del wiki y su certificado.",
+    "superadmin_account_description": "La cuenta superadmin tiene todos los derechos en el wiki. Úsela para el primer acceso y para la recuperación.",
+    "cancel_password_change": "Cancelar el cambio de contraseña",
+    "memory": "Memoria",
+    "java_heap_mb_out_of_range": "Introduzca un valor entre 1024 y 8192"
   },
   "about": {
     "title": "Acerca de"
