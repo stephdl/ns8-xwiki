@@ -1,5 +1,7 @@
 # Admin guide
 
+**English** · [Français](fr/admin-guide.md) · [Español](es/admin-guide.md) · [Italiano](it/admin-guide.md) · [Deutsch](de/admin-guide.md)
+
 This guide is for the NS8 administrator who installs and runs the module. How the module
 works inside is in [architecture](architecture.md). For the daily use of the wiki itself, see
 the [XWiki documentation](https://www.xwiki.org/xwiki/bin/view/Documentation/).
@@ -139,7 +141,7 @@ source files belong to the `tomcat` user, and preserving those numeric IDs would
 produce a permanent directory that the rootless container cannot write to.
 
 The excluded directories are rebuilt by XWiki on the next start. Leaving out the
-Solr index is deliberate — it is rebuilt from scratch against the new version —
+Solr index is deliberate (it is rebuilt from scratch against the new version)
 and excluding them also avoids `tar` failing on files being written by the live
 instance.
 
@@ -201,8 +203,7 @@ initialises an empty data directory.
 
 ### 4. Restore the database
 
-
-xwiki.sql must be in the path of the $AGENT_STATE_DIR
+`xwiki.sql` must be in the `$AGENT_STATE_DIR` directory:
 
 ```bash
 runagent -m xwiki1
@@ -214,7 +215,7 @@ The action moves `xwiki.sql` into `initdb.d/`, starts a throwaway MariaDB
 container against the `mysql-data` volume, replays the dump and shuts down
 cleanly. Because the files are sourced in alphabetical order, the module's own
 `init.sql` runs before the dump and its global `GRANT` survives the
-`DROP DATABASE` contained in the dump — XWiki needs the `PROCESS` privilege,
+`DROP DATABASE` contained in the dump: XWiki needs the `PROCESS` privilege,
 which a schema-scoped grant would not provide.
 
 ### 5. Restore the permanent directory
@@ -225,7 +226,7 @@ podman volume import xwiki-data /path/to/xwiki-data.tar.gz
 ```
 
 The volume is mounted on `/usr/local/xwiki`, and the archive contains `data/` at
-its root, so the files land in `/usr/local/xwiki/data` — exactly where the image
+its root, so the files land in `/usr/local/xwiki/data`, exactly where the image
 expects the permanent directory.
 
 If the source instance was itself containerised, make sure the archive carries
@@ -249,7 +250,7 @@ Then open `https://wiki.example.org` and log in as `superadmin`, with the
 password chosen in step 2 (see [First login](#first-login)). XWiki
 detects that the wiki content belongs to an older distribution and offers to
 upgrade the flavor. Accept it and review the page conflicts it reports rather
-than clicking through — pages customised on the source instance are the ones
+than clicking through: pages customised on the source instance are the ones
 that need a decision.
 
 Once the wizard is done, go to **Administration → Extensions** and deal with any

@@ -20,7 +20,7 @@
     "no_images": "Keine Abbilder",
     "no_volumes": "keine Volumen",
     "not_configured": "Nicht konfiguriert",
-    "open_webapp": "xwiki öffnen",
+    "open_webapp": "XWiki öffnen",
     "configure": "Konfigurieren",
     "all_services_running": "Alle Dienste laufen",
     "application": "Anwendung",
@@ -70,7 +70,7 @@
     "title": "Über"
   },
   "task": {
-    "cannot_create_task": "{task} kann nicht erstellt werden"
+    "cannot_create_task": "{action} kann nicht erstellt werden"
   },
   "action": {
     "get-status": "Status abfragen",
