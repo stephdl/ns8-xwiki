@@ -116,7 +116,6 @@ They run on Python 3.11 and 3.13, the versions of the NS8 core, and the CI runs 
 
 ## Translations
 
-The UI is translated into English, French, Italian, German, Spanish, Portuguese, Brazilian
-Portuguese and Basque, in `ui/public/i18n/<lang>/translation.json`. This README and the pages
-of `docs/` are translated into French, Spanish, Italian and German, in `README.<lang>.md` and
-`docs/<lang>/`.
+The UI is translated into English, French, Italian, German, Spanish, Portuguese and Basque, in
+`ui/public/i18n/<lang>/translation.json`. This README and the pages of `docs/` are translated
+into French, Spanish, Italian and German, in `README.<lang>.md` and `docs/<lang>/`.
